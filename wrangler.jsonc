@@ -1,12 +1,24 @@
 {
-  // Cloudflare Workers Builds deploys this repo as a static site: the Worker named "games"
-  // serves the repo root as assets. There is no Worker script and no build step.
-  // Files listed in .assetsignore are left out of the upload.
+  // Cloudflare Workers Builds deploys this repo. The Worker named "games" serves the repo
+  // root as static assets. worker.js only runs for /api/* (Tile Score's live tables);
+  // every other request goes straight to the files. Files listed in .assetsignore are
+  // left out of the upload.
   "name": "games",
+  "main": "worker.js",
   "compatibility_date": "2026-10-06",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "TABLES", "class_name": "TableRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["TableRoom"] }
+  ]
 }

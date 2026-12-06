@@ -17,10 +17,15 @@ A scorekeeper for tile-based word games. Type the word, tap the tiles that lande
 - Word multipliers stack — 4×, 6×, 9× and beyond
 - "Used all 7" adds the 50-point bonus, after multipliers where it belongs
 - Checks words against Wiktionary and shows the meaning
-- Tracks turns and points-per-turn for each player
-- Delete any turn when a challenge succeeds
-- Saves finished games to a history list
-- Scores persist, so you can close it mid-game
+- Records passes and tile exchanges as well as scoring plays
+- Tap any earlier turn to correct it, or mark a word as challenged off
+- Undo and redo every change, including removed players and finished games
+- End game takes each rack's leftover tiles into account, using whichever rule your table plays
+- Optional turn timer that passes the turn or counts overtime when it runs out
+- Saved players and groups, so a regular table is one tap to set up
+- Table view: big scores and a round by round score sheet
+- Live table: share a code and everyone adds their own scores from their own phone
+- Saves after every change and picks up where you left off, unfinished entry included
 
 On iPhone, open it in Safari and use Share → Add to Home Screen to get it full-screen.
 
@@ -49,7 +54,7 @@ Because iOS Safari can't open `file://` URLs, viewing on an iPhone needs a real 
 
 ## Notes
 
-Scores are stored in your browser's local storage. They survive closing the tab, but they're tied to that one browser on that one device — clearing website data clears the games too.
+Scores are stored in your browser's local storage. A live table also keeps a copy of that one game on the server so the phones can share it; tables are anonymous and deleted after three days without a change. They survive closing the tab, but they're tied to that one browser on that one device — clearing website data clears the games too.
 
 The word checker uses [freedictionaryapi.com](https://freedictionaryapi.com), built on Wiktionary data under CC BY-SA 4.0. It's a general English dictionary rather than a tournament word list, so expect the occasional false negative, and don't let it settle a real challenge on its own.
 

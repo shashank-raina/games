@@ -451,22 +451,6 @@
 
   #log .empty { color: #8FB2A5; border: none; font-size: 13px; }
 
-  #undo {
-    width: 100%;
-    background: transparent;
-    border: 1px solid #ffffff26;
-    color: #C7DCD2;
-    font-family: 'Karla', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 11px;
-    border-radius: 7px;
-    cursor: pointer;
-  }
-
-  #undo:disabled { opacity: 0.35; cursor: default; }
-
   .meaning {
     margin: 6px 2px 0 17px;
     font-size: 13.5px;
@@ -607,6 +591,398 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+
+  /* ---------- additions: safe areas, sheets, live table, timer, table view ---------- */
+  .wrap {
+    padding: calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+             calc(80px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+
+  body.locked { overflow: hidden; }
+
+  .ghost {
+    background: transparent;
+    border: 1px solid #ffffff26;
+    color: #C7DCD2;
+    font-family: 'Karla', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 9px 10px;
+    min-height: 40px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .ghost.primary { border-color: var(--gold); color: var(--gold); }
+  .ghost.danger { border-color: #E4A3A766; color: var(--dw); }
+  .ghost:disabled { opacity: 0.35; cursor: default; }
+
+  .solid {
+    width: 100%;
+    background: var(--cream);
+    color: var(--ink);
+    border: none;
+    border-radius: 9px;
+    font-family: 'Karla', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px;
+    min-height: 44px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #B8AC96;
+  }
+
+  .solid:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+
+  .board-actions button { min-height: 40px; }
+  .player .drop { min-width: 40px; min-height: 40px; }
+
+  /* live bar */
+  .livebar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #ffffff0d;
+    border: 1px solid var(--felt-line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+
+  .livebar[hidden] { display: none; }
+  .livebar .dot { width: 9px; height: 9px; border-radius: 50%; background: #8FD6A8; flex: none; }
+  .livebar[data-status="sending"] .dot { background: var(--gold); }
+  .livebar[data-status="offline"] .dot { background: #C2A56B; }
+  .livebar[data-status="gone"] .dot { background: var(--dw); }
+  .livebar .where { flex: 1; min-width: 140px; color: #C7DCD2; line-height: 1.35; }
+  .livebar .code { font-family: 'Bitter', Georgia, serif; font-weight: 800; letter-spacing: 0.14em; color: var(--gold); }
+  .livebar .ghost { padding: 6px 10px; font-size: 12px; }
+
+  /* pad head and timer */
+  .padhead { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .padhead .whose { flex: 1; min-width: 0; font-size: 14px; color: #A9C6BA; line-height: 1.35; }
+  .padhead .whose strong { color: var(--cream); }
+  .padhead .whose .aside { display: block; font-size: 12px; color: var(--gold); }
+
+  .clock {
+    background: #00000033;
+    border: 1px solid #ffffff26;
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-height: 40px;
+    min-width: 76px;
+    font-family: 'Bitter', Georgia, serif;
+    font-weight: 800;
+    font-size: 19px;
+    cursor: pointer;
+  }
+
+  .clock.off {
+    font-family: 'Karla', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #A9C6BA;
+  }
+
+  .clock.low { color: var(--gold); border-color: var(--gold); }
+  .clock.over { color: #fff; background: var(--tw); border-color: var(--tw); }
+  .clock.paused { opacity: 0.65; }
+  #timerPause[hidden] { display: none; }
+
+  /* correcting a turn */
+  .editing {
+    background: #E8B84B14;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .editing[hidden] { display: none; }
+  .editing p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: var(--gold); }
+  .edit-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .edit-actions button { flex: 1; min-width: 96px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .chip {
+    background: transparent;
+    border: 1px solid #ffffff30;
+    color: #C7DCD2;
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 40px;
+    font-family: 'Karla', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .chip.on { background: var(--cream); color: var(--ink); border-color: var(--cream); font-weight: 700; }
+  .chip:disabled { opacity: 0.35; cursor: default; }
+
+  .numrow { display: flex; gap: 8px; }
+  .numrow input { flex: 1; min-width: 0; }
+  .numrow .sign { width: 60px; font-size: 22px; letter-spacing: 0; text-transform: none; }
+
+  .turnacts { display: flex; gap: 8px; margin-top: 12px; }
+  .turnacts button { flex: 1; }
+
+  .note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .note[hidden] { display: none; }
+
+  /* end of game */
+  .endpanel {
+    background: var(--felt);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .endpanel[hidden] { display: none; }
+  .endpanel h2 { margin: 0 0 4px; font-family: 'Bitter', Georgia, serif; font-size: 22px; color: var(--gold); }
+  .endpanel .sub { margin: 0 0 12px; font-size: 13px; color: #A9C6BA; }
+  .endpanel ol { list-style: none; margin: 0 0 14px; padding: 0; }
+  .endpanel li { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid #ffffff12; font-size: 15px; }
+  .endpanel li .pts { font-family: 'Bitter', Georgia, serif; font-weight: 800; }
+  .endpanel li:first-child .pts { color: var(--gold); }
+  .endpanel .stack-btns { display: flex; flex-direction: column; gap: 8px; }
+
+  /* turn log rows */
+  #log li { padding: 0; align-items: center; gap: 0; }
+
+  #log .row {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    padding: 10px 4px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+
+  #log .row:hover .what { color: var(--cream); }
+  #log .n { width: 22px; flex: none; color: #6E9488; font-size: 11px; }
+  #log .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #log li.adjust .pts { color: var(--dw); }
+  #log li.zero .pts { color: #7FA396; }
+  #log li.editing-this { background: #E8B84B1a; }
+  #log .kill { min-width: 40px; min-height: 40px; }
+  .loghint { margin: 0 0 10px 2px; font-size: 12px; color: #6E9488; }
+
+  .undo-row { display: flex; gap: 8px; }
+  .undo-row button { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: none; letter-spacing: 0.02em; font-size: 13px; }
+
+  /* sheets */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #00000099;
+  }
+
+  .sheet[hidden] { display: none; }
+
+  .sheet .card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--felt);
+    border: 1px solid var(--felt-line);
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  .sheet .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .sheet h2 { margin: 0; font-family: 'Karla', sans-serif; font-size: 18px; font-weight: 700; color: var(--cream); }
+
+  .sheet .x {
+    background: none;
+    border: none;
+    color: #A9C6BA;
+    font-size: 24px;
+    line-height: 1;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .sheet p { margin: 6px 0 10px; font-size: 14px; line-height: 1.5; color: #C7DCD2; }
+  .sheet h3 { margin: 18px 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #8FB2A5; }
+  .sheet .stack-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .sheet .fine { font-size: 12.5px; color: #8FB2A5; }
+
+  .field {
+    width: 100%;
+    min-width: 0;
+    background: #00000033;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    color: var(--cream);
+    font-family: 'Karla', sans-serif;
+    font-size: 16px;
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+
+  .field:focus { outline: 2px solid var(--gold); }
+  .field.code { font-family: 'Bitter', Georgia, serif; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; }
+  .field.letters { font-family: 'Bitter', Georgia, serif; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .inline .field { flex: 1; }
+  .inline .ghost { flex: none; }
+
+  .listrow { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid #ffffff12; }
+  .listrow .info { flex: 1; min-width: 0; font-size: 15px; }
+  .listrow .info small { display: block; font-size: 12px; color: #8FB2A5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .listrow .kill { background: none; border: none; color: #7FA396; font-size: 18px; min-width: 40px; min-height: 40px; cursor: pointer; }
+
+  .rackrow { display: grid; grid-template-columns: minmax(0, 1fr) 128px 52px; gap: 8px; align-items: center; padding: 5px 0; }
+  .rackrow .nm { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rackrow .val { text-align: right; font-family: 'Bitter', Georgia, serif; font-weight: 600; color: var(--dw); }
+  .rackrow .field:disabled { opacity: 0.35; }
+
+  .preview { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  .preview th, .preview td { padding: 7px 4px; border-bottom: 1px solid #ffffff12; text-align: right; }
+  .preview th { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8FB2A5; }
+  .preview th:first-child, .preview td:first-child { text-align: left; }
+  .preview td.final { font-family: 'Bitter', Georgia, serif; font-weight: 800; }
+
+  .bigcode { display: flex; justify-content: center; gap: 6px; margin: 12px 0 6px; }
+  .bigcode .tile { width: 50px; height: 50px; font-size: 28px; }
+  .linkline { text-align: center; font-size: 13px; color: #A9C6BA; word-break: break-all; margin: 0 0 6px; }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 60;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 6px 8px 6px 16px;
+    min-height: 48px;
+    box-shadow: 0 6px 22px #00000070;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .toast[hidden] { display: none; }
+
+  .toast button {
+    background: none;
+    border: none;
+    color: var(--felt);
+    font-family: 'Karla', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-height: 40px;
+    padding: 6px 8px;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .toast button[hidden] { display: none; }
+
+  /* table view */
+  .tableview {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--felt-deep);
+    padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
+             calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+
+  .tableview[hidden] { display: none; }
+  .tv-inner { max-width: 900px; margin: 0 auto; }
+  .tv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .tv-head .whose { flex: 1; font-size: 15px; color: #A9C6BA; }
+  .tv-head .whose strong { color: var(--cream); }
+  .tv-clock { font-family: 'Bitter', Georgia, serif; font-weight: 800; font-size: 34px; line-height: 1; }
+  .tv-clock[hidden] { display: none; }
+  .tv-clock.low { color: var(--gold); }
+  .tv-clock.over { color: var(--dw); }
+
+  .tv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+
+  .tv-card {
+    background: var(--felt);
+    border: 1px solid var(--felt-line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-width: 0;
+  }
+
+  .tv-card.current { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .tv-card .nm { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tv-card .sc { font-family: 'Bitter', Georgia, serif; font-weight: 800; font-size: clamp(42px, 13vw, 76px); line-height: 1.05; letter-spacing: -0.03em; }
+  .tv-card.leader .sc { color: var(--gold); }
+  .tv-card .sub { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8FB2A5; }
+
+  .tv-last { margin: 14px 2px 18px; font-size: 15px; color: #C7DCD2; }
+  .tv-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  .scoresheet { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .scoresheet th, .scoresheet td { padding: 7px 6px; border-bottom: 1px solid #ffffff12; text-align: right; vertical-align: top; }
+  .scoresheet th { font-weight: 700; color: var(--cream); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scoresheet th.cur { color: var(--gold); }
+  .scoresheet th:first-child, .scoresheet td:first-child { text-align: left; color: #7FA396; width: 44px; font-weight: 400; }
+  .scoresheet td .w { display: block; font-size: 11px; color: #7FA396; letter-spacing: 0.04em; white-space: nowrap; }
+  .scoresheet td .run { display: block; font-size: 11px; color: #8FB2A5; }
+  .scoresheet tfoot td { font-family: 'Bitter', Georgia, serif; font-weight: 800; font-size: 19px; color: var(--cream); border-bottom: none; }
+  .scoresheet .neg { color: var(--dw); }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .tv-card .sc { font-size: 48px; }
+  }
+
+  #log li.empty { padding: 9px 4px; }
+
+  @media (max-width: 400px) {
+    .wordmark .tile { width: 30px; height: 30px; font-size: 17px; }
+    .wordmark .gap { width: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -617,16 +993,24 @@
     <p class="tagline">Keep score, tile by tile</p>
   </header>
 
+  <div class="livebar" id="liveBar" hidden>
+    <span class="dot" aria-hidden="true"></span>
+    <span class="where" id="liveWhere" role="status" aria-live="polite"></span>
+    <button type="button" class="ghost" id="liveInvite">Invite</button>
+    <button type="button" class="ghost" id="liveMe">You</button>
+    <button type="button" class="ghost" id="liveLeave">Leave</button>
+  </div>
+
   <details class="rules" id="howto">
     <summary>How to use this</summary>
     <ol>
       <li>
         <h3>Set up the players</h3>
-        <p>Tap a name to change it. Add player puts a third or fourth on the board; the × next to a name removes them. Names stick around between games.</p>
+        <p>Tap a name to change it. Add player puts another on the board and the × removes one. Saved players keeps the names you use often, and lets you save a regular group and load it in one tap.</p>
       </li>
       <li>
         <h3>Score a turn</h3>
-        <p>Type the word played. Tiles appear on the rack with their values, and the running total sits above the Add button. A line underneath tells you whether it's in the dictionary, with the meaning and a link to the full entry. Tap Add to give those points to whoever's turn it is — play then passes to the next player automatically.</p>
+        <p>Type the word played. Tiles appear on the rack with their values and the total sits above the Add button. A line underneath says whether it's in the dictionary. Tap Add and play moves to the next player.</p>
       </li>
       <li>
         <h3>Mark the premium squares</h3>
@@ -634,23 +1018,27 @@
       </li>
       <li>
         <h3>The 50-point bonus</h3>
-        <p>Used all 7 stays greyed out until the word reaches seven letters, since a shorter word can't have emptied your rack. Above that it's your call — a long word that hooks onto tiles already on the board might use only five or six of yours, and the app can't tell. Shorten the word after setting it and the bonus comes off automatically.</p>
+        <p>Used all 7 stays greyed out until the word reaches seven letters. Above that it's your call, because a long word that hooks onto the board might use only five or six of your tiles.</p>
       </li>
       <li>
-        <h3>Enter points directly</h3>
-        <p>Switch to Number if you've already done the maths. Negative numbers work here, which is what you want for the end-of-game deduction for tiles left on a rack.</p>
+        <h3>Pass, exchange, or enter points</h3>
+        <p>Pass and Exchange tiles record a scoreless turn and move play on. Switch to Number if you've already done the maths. The ± key makes it negative.</p>
       </li>
       <li>
         <h3>Fix a mistake</h3>
-        <p>Undo last turn reverses the most recent score and hands the turn back. To remove any other turn — or a word that was successfully challenged — tap the × beside it in the Turns list. That takes the points off without giving the turn back.</p>
+        <p>Tap any turn in the list to correct it: change the word, the squares, the points or who played it. Challenged off keeps the word in the record but scores it zero. Undo and Redo step back and forward through every change, including removed players and finished games.</p>
       </li>
       <li>
-        <h3>Change whose turn it is</h3>
-        <p>Tap any player's row. The gold marker moves to them and the Add button follows.</p>
+        <h3>Use a timer</h3>
+        <p>Tap Timer to give every turn the same time. When it runs out the turn passes automatically, or you can choose to count overtime instead. It pauses itself if you leave the app.</p>
       </li>
       <li>
-        <h3>Finish up</h3>
-        <p>Finish game shows you the winner, files the result under Past games, and clears the board for the next one. Clear wipes the scores without saving. Everything is stored on this device in this browser, so it survives closing the page.</p>
+        <h3>End the game</h3>
+        <p>End game asks for the tiles left on each rack and who went out, then applies the deductions the way your table plays. Save the result to Past games or start again.</p>
+      </li>
+      <li>
+        <h3>Table view and live tables</h3>
+        <p>Table view shows big scores and a round by round score sheet for propping the phone up. Live table shares the game: everyone opens the link on their own phone, picks their name and adds their own scores.</p>
       </li>
     </ol>
   </details>
@@ -659,12 +1047,25 @@
     <ul id="players"></ul>
     <div class="board-actions">
       <button id="addPlayer" type="button">Add player</button>
-      <button id="finishGame" type="button" class="primary">Finish game</button>
+      <button id="rosterBtn" type="button">Saved players</button>
+      <button id="tableBtn" type="button">Table view</button>
+      <button id="liveBtn" type="button">Live table</button>
+      <button id="finishGame" type="button" class="primary">End game</button>
       <button id="clearGame" type="button">Clear</button>
     </div>
   </section>
 
-  <section class="pad" aria-label="Add a score">
+  <section class="endpanel" id="endPanel" aria-label="Final scores" hidden></section>
+
+  <section class="pad" id="pad" aria-label="Add a score">
+    <div class="padhead">
+      <span class="whose" id="whose"></span>
+      <button type="button" class="clock off" id="timerChip" aria-label="Turn timer">Timer</button>
+      <button type="button" class="ghost" id="timerPause" hidden>Pause</button>
+    </div>
+
+    <div class="editing" id="editBox" hidden></div>
+
     <div class="modes">
       <button type="button" data-mode="word" class="on">Word</button>
       <button type="button" data-mode="number">Number</button>
@@ -678,14 +1079,17 @@
       <div class="rack"><div id="tiles" class="tiles"></div></div>
       <p class="hint">Tap a tile to mark it: double letter, triple letter, blank. Word check uses a general English dictionary, not a tournament word list.</p>
       <div class="mults">
-        <button type="button" data-w="2">Double word</button>
-        <button type="button" data-w="3">Triple word</button>
+        <button type="button" data-w="2" data-base="Double word">Double word</button>
+        <button type="button" data-w="3" data-base="Triple word">Triple word</button>
         <button type="button" id="bingo">Used all 7 +50</button>
       </div>
     </div>
 
     <div id="numberPane" hidden>
-      <input id="numberInput" type="number" inputmode="numeric" min="-99" placeholder="Points for this turn">
+      <div class="numrow">
+        <input id="numberInput" type="text" inputmode="numeric" autocomplete="off" placeholder="Points for this turn">
+        <button type="button" class="ghost sign" id="signBtn" aria-label="Make negative or positive">±</button>
+      </div>
     </div>
 
     <div class="total">
@@ -693,13 +1097,24 @@
       <span class="total-label">points</span>
     </div>
 
-    <button id="add" class="add" type="button">Add to <span id="addName">—</span></button>
+    <button id="add" class="add" type="button">Add</button>
+
+    <div class="turnacts">
+      <button type="button" class="ghost" id="passBtn">Pass</button>
+      <button type="button" class="ghost" id="swapBtn">Exchange tiles</button>
+    </div>
+
+    <p class="note" id="scoreless" hidden></p>
   </section>
 
   <section class="history">
     <h2>Turns</h2>
+    <p class="loghint" id="logHint" hidden>Tap a turn to correct it.</p>
     <ol id="log"></ol>
-    <button id="undo" type="button">Undo last turn</button>
+    <div class="undo-row">
+      <button id="undo" type="button" class="ghost">Undo</button>
+      <button id="redo" type="button" class="ghost">Redo</button>
+    </div>
   </section>
 
   <details class="rules" id="archiveBox" hidden>
@@ -722,6 +1137,10 @@
         <h3>A new tile scores in every word it makes</h3>
         <p>Lay one tile alongside an existing word and you score each new word formed. The tile counts in all of them, and a premium underneath it applies to each — a double-word square doubles both words through it.</p>
       </li>
+      <li>
+        <h3>Rack deductions vary</h3>
+        <p>Most home rules take each player's leftover tiles off their score and give the total to whoever went out. Some tournament rules give the player who went out double instead, with no deductions. End game lets your table choose.</p>
+      </li>
     </ol>
   </details>
 
@@ -732,6 +1151,23 @@
 
 </div>
 
+<div class="tableview" id="tableView" hidden aria-label="Table view"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="top">
+      <h2 id="sheetTitle"></h2>
+      <button type="button" class="x" id="sheetClose" aria-label="Close">×</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button type="button" id="toastAction" hidden></button>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -740,15 +1176,502 @@
                 P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10};
 
   var STORE_KEY = 'tilescore:game';
+  var BACKUP_KEY = 'tilescore:backup';
+  var PAD_KEY = 'tilescore:pad';
+  var ROSTER_KEY = 'tilescore:roster';
+  var DICT_KEY = 'tilescore:dict';
+  var API = '/api/table';
 
-  var state = {
-    players: [{name:'Player 1', score:0}, {name:'Player 2', score:0}],
-    turn: 0,
-    log: [],
-    archive: []
+  var MAX_PLAYERS = 8;
+  var HISTORY_MAX = 40;
+  var HISTORY_BYTES = 60000;   // keeps a shared game well inside the live table size limit
+
+  /* ---------- small helpers ---------- */
+
+  var uidCount = 0;
+  function uid() {
+    uidCount += 1;
+    return Date.now().toString(36) + uidCount.toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var clockOffset = 0;  // live tables use the server's clock so every phone agrees on the timer
+  function now() { return Date.now() + clockOffset; }
+
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function btn(cls, text, fn) {
+    var b = h('button', cls, text);
+    b.type = 'button';
+    if (fn) b.addEventListener('click', fn);
+    return b;
+  }
+
+  function empty(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function signed(n) {
+    if (n > 0) return '+' + n;
+    if (n < 0) return '−' + Math.abs(n);
+    return '0';
+  }
+
+  function fmtClock(ms) {
+    var s = Math.ceil(Math.abs(ms) / 1000);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function rackValue(letters) {
+    var v = 0;
+    String(letters || '').split('').forEach(function (c) { v += VALUES[c] || 0; });
+    return v;
+  }
+
+  function readKey(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+
+  function writeKey(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- game model ----------
+     Scores are never stored. They are always the sum of the turn log, so
+     correcting or removing any turn keeps every total right. */
+
+  function defaultTimer() {
+    return {on: false, secs: 120, expire: 'pass', endsAt: null, left: null};
+  }
+
+  function newGame(players) {
+    return {
+      id: uid(),
+      players: players || [{id: uid(), name: 'Player 1'}, {id: uid(), name: 'Player 2'}],
+      turn: 0,
+      log: [],
+      ended: null,
+      timer: defaultTimer(),
+      past: [],
+      future: []
+    };
+  }
+
+  var state = {v: 2, game: newGame(), archive: [], live: null};
+
+  var ADJUST = {rack: true, gain: true};
+
+  function playerIndex(g, id) {
+    for (var i = 0; i < g.players.length; i++) if (g.players[i].id === id) return i;
+    return -1;
+  }
+
+  function nameOf(g, id) {
+    var i = playerIndex(g, id);
+    return i < 0 ? 'Player' : (g.players[i].name || 'Player ' + (i + 1));
+  }
+
+  function scoreOf(g, id) {
+    var s = 0;
+    g.log.forEach(function (e) { if (e.player === id) s += e.points; });
+    return s;
+  }
+
+  function turnsOf(g, id) {
+    var n = 0;
+    g.log.forEach(function (e) { if (e.player === id && !ADJUST[e.type]) n += 1; });
+    return n;
+  }
+
+  function findEntry(g, id) {
+    for (var i = 0; i < g.log.length; i++) if (g.log[i].id === id) return g.log[i];
+    return null;
+  }
+
+  function turnNumber(g, id) {
+    var n = 0;
+    for (var i = 0; i < g.log.length; i++) {
+      if (!ADJUST[g.log[i].type]) n += 1;
+      if (g.log[i].id === id) return ADJUST[g.log[i].type] ? 0 : n;
+    }
+    return 0;
+  }
+
+  function roundOf(g) {
+    var plays = 0;
+    g.log.forEach(function (e) { if (!ADJUST[e.type]) plays += 1; });
+    return Math.floor(plays / Math.max(1, g.players.length)) + 1;
+  }
+
+  function scorelessRun(g) {
+    var n = 0;
+    for (var i = g.log.length - 1; i >= 0; i--) {
+      var e = g.log[i];
+      if (ADJUST[e.type] || e.points !== 0) break;
+      n += 1;
+    }
+    return n;
+  }
+
+  function describe(e) {
+    switch (e.type) {
+      case 'play': return e.word + (e.bingo ? ' · all 7' : '');
+      case 'num': return e.word || 'points entered';
+      case 'pass': return 'passed';
+      case 'time': return 'passed · ran out of time';
+      case 'swap': return 'exchanged ' + (e.count ? e.count + (e.count === 1 ? ' tile' : ' tiles') : 'tiles');
+      case 'chal': return (e.word ? e.word + ' · ' : '') + 'challenged off';
+      case 'rack': return 'left on rack' + (e.word ? ': ' + e.word : '');
+      case 'gain': return "from other players' racks";
+    }
+    return e.word || '';
+  }
+
+  function restartTimer(g) {
+    var t = g.timer;
+    if (t.on && !g.ended) { t.endsAt = now() + t.secs * 1000; t.left = null; }
+    else { t.endsAt = null; t.left = null; }
+  }
+
+  function advanceFrom(g, pid) {
+    if (playerIndex(g, pid) === g.turn) {
+      g.turn = (g.turn + 1) % g.players.length;
+      restartTimer(g);
+    }
+  }
+
+  function snap(g) {
+    return JSON.stringify({id: g.id, players: g.players, turn: g.turn, log: g.log, ended: g.ended});
+  }
+
+  function restore(g, text) {
+    var s = JSON.parse(text);
+    g.id = s.id;
+    g.players = s.players;
+    g.turn = s.turn;
+    g.log = s.log;
+    g.ended = s.ended;
+    if (g.turn >= g.players.length) g.turn = 0;
+    restartTimer(g);
+  }
+
+  function trimHistory(g) {
+    while (g.past.length > HISTORY_MAX) g.past.shift();
+    while (g.future.length > HISTORY_MAX) g.future.shift();
+    while (g.past.length > 1 && JSON.stringify(g.past).length + JSON.stringify(g.future).length > HISTORY_BYTES) {
+      g.past.shift();
+    }
+  }
+
+  function copyFields(target, fields) {
+    for (var k in fields) if (Object.prototype.hasOwnProperty.call(fields, k)) target[k] = fields[k];
+  }
+
+  // Every change goes through one of these. A recorded op can be undone. Each
+  // returns a short label for the undo button, or false if it no longer applies,
+  // which matters when two phones on a live table act at the same moment.
+  var OPS = {
+    add: {rec: true, run: function (g, a) {
+      if (g.ended || playerIndex(g, a.entry.player) < 0) return false;
+      if (findEntry(g, a.entry.id)) return false;
+      var e = clone(a.entry);
+      e.at = now();
+      g.log.push(e);
+      advanceFrom(g, e.player);
+      return nameOf(g, e.player) + ' ' + describe(e) + (e.type === 'play' || e.type === 'num' ? ' ' + signed(e.points) : '');
+    }},
+    edit: {rec: true, run: function (g, a) {
+      var e = findEntry(g, a.id);
+      if (!e) return false;
+      if (a.fields.player && playerIndex(g, a.fields.player) < 0) return false;
+      if (a.replace) {
+        var keep = {id: e.id, at: e.at};
+        for (var k in e) if (Object.prototype.hasOwnProperty.call(e, k)) delete e[k];
+        copyFields(e, keep);
+      }
+      copyFields(e, a.fields);
+      return 'correcting turn ' + (turnNumber(g, e.id) || '');
+    }},
+    remove: {rec: true, run: function (g, a) {
+      for (var i = 0; i < g.log.length; i++) {
+        if (g.log[i].id === a.id) {
+          var e = g.log.splice(i, 1)[0];
+          return 'removing ' + nameOf(g, e.player) + "'s " + describe(e);
+        }
+      }
+      return false;
+    }},
+    timeout: {rec: true, run: function (g, a) {
+      var p = g.players[g.turn];
+      if (g.ended || !g.timer.on || g.timer.endsAt !== a.endsAt || !p || p.id !== a.player) return false;
+      g.log.push({id: a.eid, player: p.id, type: 'time', points: 0, word: '', at: now()});
+      g.turn = (g.turn + 1) % g.players.length;
+      restartTimer(g);
+      return nameOf(g, p.id) + ' running out of time';
+    }},
+    setTurn: {rec: false, run: function (g, a) {
+      var i = playerIndex(g, a.player);
+      if (i < 0) return false;
+      if (i !== g.turn) { g.turn = i; restartTimer(g); }
+      return true;
+    }},
+    addPlayer: {rec: true, run: function (g, a) {
+      if (g.players.length >= MAX_PLAYERS || playerIndex(g, a.id) >= 0) return false;
+      g.players.push({id: a.id, name: a.name});
+      return 'adding ' + a.name;
+    }},
+    removePlayer: {rec: true, run: function (g, a) {
+      var i = playerIndex(g, a.id);
+      if (i < 0 || g.players.length <= 1) return false;
+      var name = nameOf(g, a.id);
+      g.players.splice(i, 1);
+      g.log = g.log.filter(function (e) { return e.player !== a.id; });
+      if (i < g.turn) g.turn -= 1;
+      if (g.turn >= g.players.length) g.turn = 0;
+      restartTimer(g);
+      return 'removing ' + name;
+    }},
+    rename: {rec: false, run: function (g, a) {
+      var i = playerIndex(g, a.id);
+      if (i < 0) return false;
+      g.players[i].name = String(a.name).slice(0, 24);
+      return true;
+    }},
+    setPlayers: {rec: true, run: function (g, a) {
+      if (!a.players || !a.players.length) return false;
+      g.players = clone(a.players).slice(0, MAX_PLAYERS);
+      g.log = [];
+      g.turn = 0;
+      g.ended = null;
+      restartTimer(g);
+      return 'loading ' + a.label;
+    }},
+    endGame: {rec: true, run: function (g, a) {
+      if (g.ended) return false;
+      a.entries.forEach(function (e) {
+        if (playerIndex(g, e.player) < 0) return;
+        var copy = clone(e);
+        copy.at = now();
+        g.log.push(copy);
+      });
+      g.ended = {at: now()};
+      restartTimer(g);
+      return 'ending the game';
+    }},
+    newGame: {rec: true, run: function (g, a) {
+      g.discarded = a.saved ? null : g.id;
+      g.id = a.id;
+      g.log = [];
+      g.turn = 0;
+      g.ended = null;
+      restartTimer(g);
+      return a.saved ? 'starting a new game' : 'clearing the scores';
+    }},
+    timer: {rec: false, run: function (g, a) {
+      var t = g.timer;
+      if (a.on !== undefined) t.on = a.on;
+      if (a.secs) t.secs = a.secs;
+      if (a.expire) t.expire = a.expire;
+      if (a.on !== undefined || a.secs) restartTimer(g);
+      return true;
+    }},
+    pause: {rec: false, run: function (g) {
+      var t = g.timer;
+      if (!t.on || t.endsAt === null) return false;
+      t.left = Math.max(0, t.endsAt - now());
+      t.endsAt = null;
+      return true;
+    }},
+    resume: {rec: false, run: function (g) {
+      var t = g.timer;
+      if (!t.on || t.left === null || g.ended) return false;
+      t.endsAt = now() + Math.max(t.left, 1000);
+      t.left = null;
+      return true;
+    }},
+    restartTimer: {rec: false, run: function (g) {
+      if (!g.timer.on) return false;
+      restartTimer(g);
+      return true;
+    }},
+    undo: {rec: false, run: function (g, a) {
+      var top = g.past[g.past.length - 1];
+      if (!top || top.id !== a.id) return false;
+      g.past.pop();
+      g.future.push({id: top.id, label: top.label, snap: snap(g)});
+      restore(g, top.snap);
+      return true;
+    }},
+    redo: {rec: false, run: function (g, a) {
+      var top = g.future[g.future.length - 1];
+      if (!top || top.id !== a.id) return false;
+      g.future.pop();
+      g.past.push({id: top.id, label: top.label, snap: snap(g)});
+      restore(g, top.snap);
+      return true;
+    }}
   };
 
-  var pad = { mode:'word', word:'', marks:[], dw:0, tw:0, bingo:false, number:'' };
+  function applyOp(g, name, args) {
+    var op = OPS[name];
+    if (!op) return false;
+    var before = op.rec ? snap(g) : null;
+    var res = op.run(g, args);
+    if (!res) return false;
+    if (op.rec) {
+      g.past.push({id: args.hid, label: res, snap: before});
+      g.future = [];
+      trimHistory(g);
+    }
+    return res;
+  }
+
+  // The one way the app changes the game. Local games apply straight away; a
+  // live table queues the change, shows it at once, and sends it in order.
+  function commit(name, args, quiet) {
+    args = args || {};
+    if (!args.hid) args.hid = uid();
+    var res;
+    if (state.live) {
+      state.live.pending.push({name: name, args: args});
+      res = rebuildLocal();   // a change that no longer applies drops out of the queue here
+      if (res) pump();
+    } else {
+      res = applyOp(state.game, name, args);
+    }
+    if (res) {
+      save();
+      if (!quiet) renderAll();
+    }
+    return res;
+  }
+
+  function undoLast() {
+    var top = state.game.past[state.game.past.length - 1];
+    if (top) commit('undo', {id: top.id});
+  }
+
+  /* ---------- storage ---------- */
+
+  var memory = null;  // used if the browser blocks storage (private mode, etc.)
+
+  function save() {
+    var payload = JSON.stringify(state);
+    memory = payload;
+    var prev = readKey(STORE_KEY);
+    if (prev && prev !== payload) writeKey(BACKUP_KEY, prev);
+    writeKey(STORE_KEY, payload);
+  }
+
+  function fixGame(g) {
+    if (!g || !g.players || !g.players.length) return null;
+    if (!g.id) g.id = uid();
+    if (!g.log) g.log = [];
+    if (!g.past) g.past = [];
+    if (!g.future) g.future = [];
+    if (!g.timer) g.timer = defaultTimer();
+    if (g.ended === undefined) g.ended = null;
+    if (typeof g.turn !== 'number' || g.turn < 0 || g.turn >= g.players.length) g.turn = 0;
+    g.players.forEach(function (p, i) { if (!p.id) p.id = 'p' + i + uid(); });
+    return g;
+  }
+
+  // Brings any older save forward without losing a point of it.
+  function upgrade(saved) {
+    if (!saved || typeof saved !== 'object') return null;
+    if (saved.v === 2) {
+      if (!fixGame(saved.game)) return null;
+      if (!saved.archive) saved.archive = [];
+      if (saved.live && (!saved.live.code || !fixGame(saved.live.base))) saved.live = null;
+      if (saved.live) {
+        if (!saved.live.pending) saved.live.pending = [];
+        saved.live.status = 'sending';
+      } else {
+        saved.live = null;
+      }
+      return saved;
+    }
+    if (saved.players && saved.players.length) {
+      var players = saved.players.map(function (p, i) {
+        return {id: 'p' + i + uid(), name: p.name || 'Player ' + (i + 1)};
+      });
+      var g = newGame(players);
+      g.turn = saved.turn >= 0 && saved.turn < players.length ? saved.turn : 0;
+      (saved.log || []).forEach(function (e) {
+        var p = players[e.player];
+        if (!p) return;
+        // older turns kept no tile marks, so they come across as points entered
+        g.log.push({id: uid(), player: p.id, type: 'num', points: Number(e.points) || 0, word: e.word || ''});
+      });
+      saved.players.forEach(function (p, i) {
+        var diff = (Number(p.score) || 0) - scoreOf(g, players[i].id);
+        if (diff) g.log.push({id: uid(), player: players[i].id, type: 'num', points: diff, word: 'carried over'});
+      });
+      return {v: 2, game: g, archive: saved.archive || [], live: null};
+    }
+    return null;
+  }
+
+  function parse(text) {
+    if (!text) return null;
+    try { return upgrade(JSON.parse(text)); } catch (e) { return null; }
+  }
+
+  var recovered = false;
+
+  function load() {
+    var main = readKey(STORE_KEY);
+    var got = parse(main);
+    if (!got && !main) got = parse(readKey('scrabble:game'));  // from when the file had another name
+    if (!got && main) { got = parse(readKey(BACKUP_KEY)); recovered = !!got; }
+    if (!got) got = parse(memory);
+    if (got) state = got;
+    if (state.live) rebuildLocal();
+  }
+
+  /* ---------- roster: saved players and groups ---------- */
+
+  var roster = {names: [], groups: []};
+
+  function loadRoster() {
+    try {
+      var r = JSON.parse(readKey(ROSTER_KEY) || 'null');
+      if (r && r.names) roster = r;
+      if (!roster.groups) roster.groups = [];
+    } catch (e) { /* start with an empty roster */ }
+  }
+
+  function saveRoster() { writeKey(ROSTER_KEY, JSON.stringify(roster)); }
+
+  function isPlaceholder(name) { return !name || /^Player \d+$/.test(name); }
+
+  function hasName(list, name) {
+    var low = String(name).toLowerCase();
+    for (var i = 0; i < list.length; i++) if (String(list[i]).toLowerCase() === low) return true;
+    return false;
+  }
+
+  function remember(names) {
+    names.forEach(function (n) {
+      n = String(n || '').trim();
+      if (isPlaceholder(n) || hasName(roster.names, n)) return;
+      roster.names.push(n);
+    });
+    roster.names.sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+    if (roster.names.length > 60) roster.names.length = 60;
+    saveRoster();
+  }
+
+  /* ---------- the entry pad ---------- */
+
+  var pad = {mode: 'word', word: '', marks: [], dw: 0, tw: 0, bingo: false, number: '',
+             label: '', editing: null, editPlayer: null, editType: null};
 
   var el = {
     players: document.getElementById('players'),
@@ -757,48 +1680,180 @@
     numberInput: document.getElementById('numberInput'),
     tiles: document.getElementById('tiles'),
     totalValue: document.getElementById('totalValue'),
-    addName: document.getElementById('addName'),
     add: document.getElementById('add'),
     log: document.getElementById('log'),
+    logHint: document.getElementById('logHint'),
     undo: document.getElementById('undo'),
+    redo: document.getElementById('redo'),
     bingo: document.getElementById('bingo'),
     wordPane: document.getElementById('wordPane'),
-    numberPane: document.getElementById('numberPane')
+    numberPane: document.getElementById('numberPane'),
+    pad: document.getElementById('pad'),
+    whose: document.getElementById('whose'),
+    editBox: document.getElementById('editBox'),
+    pass: document.getElementById('passBtn'),
+    swap: document.getElementById('swapBtn'),
+    scoreless: document.getElementById('scoreless'),
+    endPanel: document.getElementById('endPanel'),
+    timerChip: document.getElementById('timerChip'),
+    timerPause: document.getElementById('timerPause'),
+    liveBar: document.getElementById('liveBar'),
+    liveWhere: document.getElementById('liveWhere'),
+    liveMe: document.getElementById('liveMe'),
+    tableView: document.getElementById('tableView'),
+    sheet: document.getElementById('sheet'),
+    sheetTitle: document.getElementById('sheetTitle'),
+    sheetBody: document.getElementById('sheetBody'),
+    toast: document.getElementById('toast'),
+    toastText: document.getElementById('toastText'),
+    toastAction: document.getElementById('toastAction')
   };
 
-  /* ---------- storage ---------- */
-
-  var memory = null; // used if the browser blocks storage (private mode, etc.)
-
-  function save() {
-    var payload = JSON.stringify(state);
-    memory = payload;
-    try {
-      window.localStorage.setItem(STORE_KEY, payload);
-    } catch (e) { /* scores still work, they just won't survive a reload */ }
+  function savePad() {
+    writeKey(PAD_KEY, JSON.stringify(pad));
   }
 
-  function load() {
-    var payload = null;
+  function loadPad() {
     try {
-      payload = window.localStorage.getItem(STORE_KEY);
-      if (!payload) {
-        // carried over from when this file was named differently
-        payload = window.localStorage.getItem('scrabble:game');
-        if (payload) window.localStorage.setItem(STORE_KEY, payload);
-      }
-    } catch (e) {
-      payload = memory;
+      var p = JSON.parse(readKey(PAD_KEY) || 'null');
+      if (!p || typeof p !== 'object') return false;
+      copyFields(pad, p);
+      if (!pad.marks) pad.marks = [];
+      if (pad.editing && !findEntry(state.game, pad.editing)) pad.editing = null;
+      return !!(pad.word || pad.number || pad.editing);
+    } catch (e) { return false; }
+  }
+
+  var MARK_CODE = {1: 1, 2: 2, 3: 3};
+
+  function marksToCodes(marks, len) {
+    var out = [];
+    for (var i = 0; i < len; i++) {
+      var m = marks[i] || {mult: 1, blank: false};
+      out.push(m.blank ? 0 : (MARK_CODE[m.mult] || 1));
     }
-    if (!payload) return;
-    try {
-      var saved = JSON.parse(payload);
-      if (saved && saved.players && saved.players.length) state = saved;
-      if (!state.archive) state.archive = [];
-    } catch (e) { /* corrupt save, start fresh */ }
+    return out;
   }
 
-  /* ---------- tiles ---------- */
+  function codesToMarks(codes, len) {
+    var out = [];
+    for (var i = 0; i < len; i++) {
+      var c = codes && codes[i] !== undefined ? codes[i] : 1;
+      out.push(c === 0 ? {mult: 1, blank: true} : {mult: c, blank: false});
+    }
+    return out;
+  }
+
+  function wordTotal() {
+    var base = 0;
+    pad.word.split('').forEach(function (c, i) {
+      var m = pad.marks[i] || {mult: 1, blank: false};
+      base += (m.blank ? 0 : (VALUES[c] || 0)) * m.mult;
+    });
+    var wm = Math.pow(2, pad.dw) * Math.pow(3, pad.tw);
+    return base * wm + (pad.bingo ? 50 : 0);   // the bonus is added after multipliers, never multiplied
+  }
+
+  function currentTotal() {
+    if (pad.mode === 'number') {
+      var n = parseInt(pad.number, 10);
+      return isNaN(n) ? 0 : n;
+    }
+    return wordTotal();
+  }
+
+  function padReady() {
+    return pad.mode === 'word' ? pad.word.length > 0 : /^-?\d+$/.test(pad.number);
+  }
+
+  function padEntry() {
+    if (pad.mode === 'word') {
+      return {type: 'play', points: wordTotal(), word: pad.word,
+              marks: marksToCodes(pad.marks, pad.word.length),
+              dw: pad.dw, tw: pad.tw, bingo: pad.bingo};
+    }
+    return {type: pad.editType === 'rack' || pad.editType === 'gain' ? pad.editType : 'num',
+            points: currentTotal(), word: pad.label || ''};
+  }
+
+  function targetId() {
+    var g = state.game;
+    if (pad.editing) return pad.editPlayer;
+    var L = state.live;
+    if (L && L.me && playerIndex(g, L.me) >= 0) return L.me;
+    var p = g.players[g.turn];
+    return p ? p.id : null;
+  }
+
+  function syncPadUI() {
+    el.wordInput.value = pad.word;
+    el.numberInput.value = pad.number;
+    document.querySelectorAll('.modes button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.mode === pad.mode);
+    });
+    el.wordPane.hidden = pad.mode !== 'word';
+    el.numberPane.hidden = pad.mode !== 'number';
+    document.querySelectorAll('.mults button[data-w]').forEach(function (b) {
+      var n = b.dataset.w === '2' ? pad.dw : pad.tw;
+      b.classList.toggle('on', n > 0);
+      b.textContent = n === 2 ? b.dataset.base + ' ×2' : b.dataset.base;
+    });
+    el.bingo.classList.toggle('on', pad.bingo);
+    if (pad.mode === 'word' && pad.word.length >= 2) queueCheck(pad.word);
+    else { dictStatus.hidden = true; showMeaning(null); }
+  }
+
+  function clearPad() {
+    if (pad.editing) pad.mode = 'word';
+    pad.word = '';
+    pad.marks = [];
+    pad.dw = 0;
+    pad.tw = 0;
+    pad.bingo = false;
+    pad.number = '';
+    pad.label = '';
+    pad.editing = null;
+    pad.editPlayer = null;
+    pad.editType = null;
+    clearTimeout(dictTimer);
+    syncPadUI();
+    savePad();
+  }
+
+  function startEdit(e) {
+    clearPad();
+    pad.editing = e.id;
+    pad.editPlayer = e.player;
+    pad.editType = e.type;
+    if (e.marks && e.word) {
+      pad.mode = 'word';
+      pad.word = e.word;
+      pad.marks = codesToMarks(e.marks, e.word.length);
+      pad.dw = e.dw || 0;
+      pad.tw = e.tw || 0;
+      pad.bingo = !!e.bingo;
+    } else if (e.type === 'num' || ADJUST[e.type]) {
+      pad.mode = 'number';
+      pad.number = String(e.points);
+      pad.label = e.word || '';
+    } else {
+      pad.mode = 'word';
+    }
+    syncPadUI();
+    savePad();
+    renderAll();
+    el.pad.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  function saveEdit() {
+    var fields = padEntry();
+    fields.player = pad.editPlayer;
+    var id = pad.editing;
+    clearPad();
+    commit('edit', {id: id, fields: fields, replace: true});
+  }
+
+  /* ---------- render ---------- */
 
   function makeTile(letter, opts) {
     opts = opts || {};
@@ -816,125 +1871,153 @@
   function buildWordmark() {
     var frag = document.createDocumentFragment();
     'TILE'.split('').forEach(function (c) { frag.appendChild(makeTile(c, {})); });
-    var gap = document.createElement('span');
-    gap.className = 'gap';
-    frag.appendChild(gap);
+    frag.appendChild(h('span', 'gap'));
     'SCORE'.split('').forEach(function (c) { frag.appendChild(makeTile(c, {})); });
     el.wordmark.appendChild(frag);
   }
 
-  /* ---------- scoring ---------- */
-
-  function wordTotal() {
-    var letters = pad.word.split('');
-    var base = 0;
-    letters.forEach(function (c, i) {
-      var m = pad.marks[i] || {mult:1, blank:false};
-      base += (m.blank ? 0 : (VALUES[c] || 0)) * m.mult;
-    });
-    var wm = Math.pow(2, pad.dw) * Math.pow(3, pad.tw);
-    return base * wm + (pad.bingo ? 50 : 0);
-  }
-
-  function currentTotal() {
-    if (pad.mode === 'number') {
-      var n = parseInt(pad.number, 10);
-      return isNaN(n) ? 0 : n;
-    }
-    return wordTotal();
-  }
-
-  /* ---------- render ---------- */
+  var renameTimers = {};
 
   function renderPlayers() {
-    el.players.innerHTML = '';
-    var best = Math.max.apply(null, state.players.map(function (p) { return p.score; }));
-    state.players.forEach(function (p, i) {
-      var li = document.createElement('li');
-      var row = document.createElement('div');
-      row.className = 'player' + (i === state.turn ? ' current' : '') +
-                      (p.score === best && best > 0 ? ' leader' : '');
+    var g = state.game;
+    var focused = document.activeElement;
+    if (focused && focused.tagName === 'INPUT' && el.players.contains(focused)) return;  // don't steal the keyboard
+    empty(el.players);
+    var scores = g.players.map(function (p) { return scoreOf(g, p.id); });
+    var best = Math.max.apply(null, scores);
+    var me = state.live && state.live.me;
 
-      var mark = document.createElement('span');
-      mark.className = 'turnmark';
+    g.players.forEach(function (p, i) {
+      var li = h('li');
+      var row = h('div', 'player' + (i === g.turn && !g.ended ? ' current' : '') +
+                         (scores[i] === best && best > 0 ? ' leader' : ''));
+      var mark = h('span', 'turnmark');
+      var stack = h('div', 'stack');
 
-      var stack = document.createElement('div');
-      stack.className = 'stack';
-
-      var name = document.createElement('input');
-      name.className = 'name';
+      var name = h('input', 'name');
       name.value = p.name;
       name.setAttribute('aria-label', 'Player name');
       name.addEventListener('input', function () {
-        state.players[i].name = name.value;
-        el.addName.textContent = state.players[state.turn].name || 'player';
-        save();
+        var id = p.id;
+        var value = name.value;
+        if (!state.live) { commit('rename', {id: id, name: value}, true); renderPad(); return; }
+        clearTimeout(renameTimers[id]);
+        renameTimers[id] = setTimeout(function () { commit('rename', {id: id, name: value}, true); }, 700);
       });
+      name.addEventListener('change', function () {
+        clearTimeout(renameTimers[p.id]);
+        commit('rename', {id: p.id, name: name.value});
+        if (!state.live) remember([name.value]);
+      });
+      name.addEventListener('blur', function () { setTimeout(renderAll, 0); });
 
-      var turns = state.log.filter(function (entry) { return entry.player === i; }).length;
-      var meta = document.createElement('span');
-      meta.className = 'meta';
-      meta.textContent = turns === 0 ? 'no turns yet'
-        : turns + (turns === 1 ? ' turn' : ' turns') + ' · ' + Math.round(p.score / turns) + ' avg';
+      var turns = turnsOf(g, p.id);
+      var meta = h('span', 'meta', (me === p.id ? 'you · ' : '') + (turns === 0 ? 'no turns yet'
+        : turns + (turns === 1 ? ' turn' : ' turns') + ' · ' + Math.round(scores[i] / turns) + ' avg'));
 
       stack.appendChild(name);
       stack.appendChild(meta);
-
-      var total = document.createElement('span');
-      total.className = 'total';
-      total.textContent = p.score;
-
       row.appendChild(mark);
       row.appendChild(stack);
-      row.appendChild(total);
+      row.appendChild(h('span', 'total', scores[i]));
 
-      if (state.players.length > 2) {
-        var drop = document.createElement('button');
-        drop.className = 'drop';
-        drop.type = 'button';
-        drop.textContent = '×';
+      if (g.players.length > 2) {
+        var drop = btn('drop', '×', function (e) {
+          e.stopPropagation();
+          var who = p.name || 'Player';
+          if (commit('removePlayer', {id: p.id})) toast('Removed ' + who + '.', 'Undo', undoLast);
+        });
         drop.title = 'Remove player';
         drop.setAttribute('aria-label', 'Remove ' + p.name);
-        drop.addEventListener('click', function (e) {
-          e.stopPropagation();
-          state.players.splice(i, 1);
-          state.log = state.log.filter(function (entry) { return entry.player !== i; })
-            .map(function (entry) {
-              if (entry.player > i) entry.player -= 1;
-              return entry;
-            });
-          if (state.turn >= state.players.length) state.turn = 0;
-          renderAll();
-          save();
-        });
         row.appendChild(drop);
       }
 
       row.addEventListener('click', function (e) {
         if (e.target === name) return;
-        state.turn = i;
-        renderAll();
-        save();
+        commit('setTurn', {player: p.id});
       });
 
       li.appendChild(row);
       el.players.appendChild(li);
     });
-    el.addName.textContent = (state.players[state.turn] && state.players[state.turn].name) || 'player';
+  }
+
+  function renderPad() {
+    var g = state.game;
+    el.pad.hidden = !!g.ended;
+    var cur = g.players[g.turn];
+    var target = targetId();
+
+    empty(el.whose);
+    el.whose.appendChild(document.createTextNode('Round ' + roundOf(g) + ' · '));
+    el.whose.appendChild(h('strong', null, cur ? (cur.name || 'Player') : ''));
+    el.whose.appendChild(document.createTextNode(' to play'));
+    if (state.live && state.live.me && cur && state.live.me !== cur.id && !pad.editing) {
+      el.whose.appendChild(h('span', 'aside', "Scores you add go to " + nameOf(g, state.live.me) + '.'));
+    }
+
+    // correcting an earlier turn
+    empty(el.editBox);
+    var entry = pad.editing ? findEntry(g, pad.editing) : null;
+    if (pad.editing && !entry) { pad.editing = null; savePad(); }
+    el.editBox.hidden = !entry;
+    if (entry) {
+      var n = turnNumber(g, entry.id);
+      var msg = (n ? 'Correcting turn ' + n : 'Correcting a rack adjustment') + ': ' + nameOf(g, entry.player) +
+                ', ' + describe(entry) + ', ' + signed(entry.points) + '.';
+      if (entry.type === 'pass' || entry.type === 'swap' || entry.type === 'time') {
+        msg += ' Type the word to turn it into a scoring play.';
+      }
+      el.editBox.appendChild(h('p', null, msg + ' Who played it?'));
+      var chips = h('div', 'chips');
+      g.players.forEach(function (p) {
+        chips.appendChild(btn('chip' + (p.id === pad.editPlayer ? ' on' : ''), p.name || 'Player', function () {
+          pad.editPlayer = p.id;
+          savePad();
+          renderPad();
+        }));
+      });
+      el.editBox.appendChild(chips);
+      var acts = h('div', 'edit-actions');
+      if (entry.type === 'play' || entry.type === 'num') {
+        acts.appendChild(btn('ghost', 'Challenged off', function () {
+          var id = entry.id;
+          clearPad();
+          commit('edit', {id: id, fields: {type: 'chal', points: 0}});
+          toast('Scored as challenged off.', 'Undo', undoLast);
+        }));
+      }
+      acts.appendChild(btn('ghost danger', 'Remove turn', function () {
+        var id = entry.id;
+        clearPad();
+        if (commit('remove', {id: id})) toast('Turn removed.', 'Undo', undoLast);
+      }));
+      acts.appendChild(btn('ghost', 'Cancel', function () { clearPad(); renderAll(); }));
+      el.editBox.appendChild(acts);
+    }
+
+    el.add.textContent = entry ? 'Save this turn' : 'Add to ' + nameOf(g, target);
+    el.pass.disabled = !!entry || !target;
+    el.swap.disabled = !!entry || !target;
+
+    var run = scorelessRun(g);
+    empty(el.scoreless);
+    el.scoreless.hidden = run < 6 || !!g.ended;
+    if (run >= 6) {
+      el.scoreless.appendChild(h('span', null, run + ' scoreless turns in a row. Many rule sets end the game here.'));
+      el.scoreless.appendChild(btn('ghost primary', 'End game', openEndSheet));
+    }
   }
 
   function renderTiles() {
-    el.tiles.innerHTML = '';
+    empty(el.tiles);
     pad.word.split('').forEach(function (c, i) {
-      var m = pad.marks[i] || (pad.marks[i] = {mult:1, blank:false});
-      var t = makeTile(c, {button:true, blank:m.blank});
+      var m = pad.marks[i] || (pad.marks[i] = {mult: 1, blank: false});
+      var t = makeTile(c, {button: true, blank: m.blank});
       t.dataset.mult = m.mult;
       if (m.blank) t.dataset.blank = '1';
       if (m.mult === 2 || m.mult === 3 || m.blank) {
-        var badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = m.blank ? 'BLANK' : (m.mult === 2 ? 'DL' : 'TL');
-        t.appendChild(badge);
+        t.appendChild(h('span', 'badge', m.blank ? 'BLANK' : (m.mult === 2 ? 'DL' : 'TL')));
       }
       t.setAttribute('aria-label', c + ', ' + (m.blank ? 'blank tile' : (m.mult > 1 ? (m.mult === 2 ? 'double letter' : 'triple letter') : 'plain')) + '. Tap to change.');
       t.addEventListener('click', function () {
@@ -942,6 +2025,7 @@
         else if (m.mult === 1) { m.mult = 2; }
         else if (m.mult === 2) { m.mult = 3; }
         else { m.mult = 1; m.blank = true; }
+        savePad();
         renderTiles();
         renderTotal();
       });
@@ -958,60 +2042,97 @@
     el.bingo.disabled = !eligible;
     el.bingo.title = eligible ? '' : 'Needs at least 7 letters';
     el.bingo.classList.toggle('nudge', eligible && !pad.bingo);
-
-    var t = currentTotal();
-    el.totalValue.textContent = t;
-    el.add.disabled = (pad.mode === 'word' && pad.word.length === 0) ||
-                      (pad.mode === 'number' && pad.number === '');
+    el.totalValue.textContent = currentTotal();
+    el.add.disabled = !padReady() || !targetId() || !!state.game.ended;
   }
 
   function renderLog() {
-    el.log.innerHTML = '';
-    if (!state.log.length) {
-      var empty = document.createElement('li');
-      empty.className = 'empty';
-      empty.textContent = 'No turns yet. Score the first word.';
-      el.log.appendChild(empty);
-      el.undo.disabled = true;
+    var g = state.game;
+    empty(el.log);
+    el.logHint.hidden = !g.log.length;
+    if (!g.log.length) {
+      el.log.appendChild(h('li', 'empty', 'No turns yet. Score the first word.'));
       return;
     }
-    el.undo.disabled = false;
-    state.log.slice().reverse().forEach(function (entry, revIndex) {
-      var index = state.log.length - 1 - revIndex;
-      var li = document.createElement('li');
-      var who = document.createElement('span');
-      who.className = 'who';
-      var whoName = (state.players[entry.player] && state.players[entry.player].name) || 'Player';
-      who.textContent = whoName;
-      var what = document.createElement('span');
-      what.className = 'what';
-      what.textContent = entry.word || 'manual entry';
-      var pts = document.createElement('span');
-      pts.className = 'pts';
-      pts.textContent = (entry.points >= 0 ? '+' : '') + entry.points;
+    var numbers = {};
+    var count = 0;
+    g.log.forEach(function (e) { if (!ADJUST[e.type]) { count += 1; numbers[e.id] = count; } });
 
-      var kill = document.createElement('button');
-      kill.className = 'kill';
-      kill.type = 'button';
-      kill.textContent = '×';
-      kill.title = 'Remove this turn';
-      kill.setAttribute('aria-label', 'Remove ' + whoName + "'s " + entry.points + ' points' +
-        (entry.word ? ' for ' + entry.word : ''));
-      kill.addEventListener('click', function () {
-        var label = whoName + "'s " + entry.points + ' points' + (entry.word ? ' for ' + entry.word : '');
-        if (!confirm('Remove ' + label + '?')) return;
-        if (state.players[entry.player]) state.players[entry.player].score -= entry.points;
-        state.log.splice(index, 1);
-        renderAll();
-        save();
+    g.log.slice().reverse().forEach(function (entry) {
+      var li = h('li', (ADJUST[entry.type] && entry.points < 0 ? 'adjust' : '') +
+                       (entry.points === 0 ? ' zero' : '') +
+                       (pad.editing === entry.id ? ' editing-this' : ''));
+      var whoName = nameOf(g, entry.player);
+      var row = btn('row', null, function () { startEdit(entry); });
+      row.setAttribute('aria-label', 'Correct ' + whoName + "'s turn: " + describe(entry) + ', ' + entry.points + ' points');
+      row.appendChild(h('span', 'n', numbers[entry.id] ? String(numbers[entry.id]) : 'end'));
+      row.appendChild(h('span', 'who', whoName));
+      row.appendChild(h('span', 'what', describe(entry)));
+      row.appendChild(h('span', 'pts', signed(entry.points)));
+
+      var kill = btn('kill', '×', function () {
+        if (pad.editing === entry.id) clearPad();
+        if (commit('remove', {id: entry.id})) toast('Turn removed.', 'Undo', undoLast);
       });
+      kill.title = 'Remove this turn';
+      kill.setAttribute('aria-label', 'Remove ' + whoName + "'s turn: " + describe(entry));
 
-      li.appendChild(who);
-      li.appendChild(what);
-      li.appendChild(pts);
+      li.appendChild(row);
       li.appendChild(kill);
       el.log.appendChild(li);
     });
+  }
+
+  function clip(text, n) { return text.length > n ? text.slice(0, n - 1) + '…' : text; }
+
+  function renderHistory() {
+    var g = state.game;
+    var past = g.past[g.past.length - 1];
+    var next = g.future[g.future.length - 1];
+    el.undo.disabled = !past;
+    el.redo.disabled = !next;
+    el.undo.textContent = past ? 'Undo ' + clip(past.label, 30) : 'Undo';
+    el.redo.textContent = next ? 'Redo ' + clip(next.label, 30) : 'Redo';
+    el.undo.title = past ? 'Undo ' + past.label : '';
+    el.redo.title = next ? 'Redo ' + next.label : '';
+  }
+
+  function standings(g) {
+    return g.players.map(function (p) {
+      return {id: p.id, name: p.name || 'Player', score: scoreOf(g, p.id), turns: turnsOf(g, p.id)};
+    }).sort(function (a, b) { return b.score - a.score; });
+  }
+
+  function verdict(list) {
+    if (!list.length) return '';
+    var best = list[0].score;
+    var winners = list.filter(function (r) { return r.score === best; }).map(function (r) { return r.name; });
+    return winners.length > 1 ? winners.join(' and ') + ' tie on ' + best : winners[0] + ' wins with ' + best;
+  }
+
+  function renderEnd() {
+    var g = state.game;
+    el.endPanel.hidden = !g.ended;
+    empty(el.endPanel);
+    if (!g.ended) return;
+    var list = standings(g);
+    el.endPanel.appendChild(h('h2', null, verdict(list)));
+    el.endPanel.appendChild(h('p', 'sub', 'Final scores, after rack adjustments. Changed your mind? Undo brings the game back.'));
+    var ol = h('ol');
+    list.forEach(function (r) {
+      var li = h('li');
+      li.appendChild(h('span', null, r.name));
+      li.appendChild(h('span', 'pts', r.score));
+      ol.appendChild(li);
+    });
+    el.endPanel.appendChild(ol);
+    var btns = h('div', 'stack-btns');
+    btns.appendChild(btn('solid', 'Save and start a new game', saveAndStartNew));
+    btns.appendChild(btn('ghost', 'Start a new game without saving', function () {
+      commit('newGame', {id: uid(), saved: false});
+      toast('New game started.', 'Undo', undoLast);
+    }));
+    el.endPanel.appendChild(btns);
   }
 
   function renderArchive() {
@@ -1019,74 +2140,1043 @@
     var list = document.getElementById('archiveList');
     if (!state.archive || !state.archive.length) { box.hidden = true; return; }
     box.hidden = false;
-    list.innerHTML = '';
+    empty(list);
 
-    state.archive.slice().reverse().forEach(function (game, revIndex) {
-      var index = state.archive.length - 1 - revIndex;
-      var li = document.createElement('li');
-
-      var when = document.createElement('span');
-      when.className = 'when';
+    state.archive.slice().reverse().forEach(function (game) {
+      var li = h('li');
       var d = new Date(game.date);
-      when.textContent = isNaN(d) ? '' : d.toLocaleDateString(undefined, {day:'numeric', month:'short'});
+      li.appendChild(h('span', 'when', isNaN(d) ? '' : d.toLocaleDateString(undefined, {day: 'numeric', month: 'short'})));
 
-      var results = document.createElement('div');
-      results.className = 'results';
+      var results = h('div', 'results');
       var best = Math.max.apply(null, game.results.map(function (r) { return r.score; }));
       game.results.slice().sort(function (a, b) { return b.score - a.score; }).forEach(function (r) {
-        var row = document.createElement('div');
-        if (r.score === best) row.className = 'won';
+        var row = h('div', r.score === best ? 'won' : '');
         row.appendChild(document.createTextNode(r.name + ' '));
-        var pts = document.createElement('span');
-        pts.className = 'pts';
-        pts.textContent = r.score;
-        row.appendChild(pts);
+        row.appendChild(h('span', 'pts', r.score));
         if (typeof r.turns === 'number') {
-          var turns = document.createElement('span');
-          turns.className = 'turns';
-          turns.textContent = ' · ' + r.turns + (r.turns === 1 ? ' turn' : ' turns');
-          row.appendChild(turns);
+          row.appendChild(h('span', 'turns', ' · ' + r.turns + (r.turns === 1 ? ' turn' : ' turns')));
         }
         results.appendChild(row);
       });
 
-      var kill = document.createElement('button');
-      kill.className = 'kill';
-      kill.type = 'button';
-      kill.textContent = '×';
-      kill.setAttribute('aria-label', 'Delete this saved game');
-      kill.addEventListener('click', function () {
-        if (!confirm('Delete this saved game?')) return;
-        state.archive.splice(index, 1);
-        renderArchive();
-        save();
+      var kill = btn('kill', '×', function () {
+        ask('Delete this saved game?', 'It comes off Past games on this phone. This can’t be undone.', [
+          {label: 'Delete', cls: 'ghost danger', fn: function () {
+            var i = state.archive.indexOf(game);
+            if (i >= 0) state.archive.splice(i, 1);
+            save();
+            renderArchive();
+          }},
+          {label: 'Keep it', cls: 'ghost'}
+        ]);
       });
+      kill.setAttribute('aria-label', 'Delete this saved game');
 
-      li.appendChild(when);
       li.appendChild(results);
       li.appendChild(kill);
       list.appendChild(li);
     });
   }
 
+  function timerView() {
+    var g = state.game;
+    var t = g.timer;
+    if (!t.on || g.ended) return null;
+    if (t.endsAt === null) return {text: fmtClock(t.left === null ? t.secs * 1000 : t.left), cls: 'paused', paused: true};
+    var left = t.endsAt - now();
+    if (left <= 0) {
+      return t.expire === 'over' ? {text: '+' + fmtClock(-left), cls: 'over'} : {text: '0:00', cls: 'over'};
+    }
+    return {text: fmtClock(left), cls: left <= 10000 ? 'low' : ''};
+  }
+
+  function renderTimer() {
+    var v = timerView();
+    var t = state.game.timer;
+    el.timerChip.className = 'clock' + (v ? (v.cls ? ' ' + v.cls : '') : ' off');
+    el.timerChip.textContent = v ? v.text : (t.on ? 'Timer' : 'Timer');
+    el.timerChip.setAttribute('aria-label', v ? 'Turn timer, ' + v.text + (v.paused ? ', paused' : '') : 'Turn timer, off');
+    el.timerPause.hidden = !v;
+    el.timerPause.textContent = v && v.paused ? 'Resume' : 'Pause';
+    var tv = document.getElementById('tvClock');
+    if (tv) {
+      tv.hidden = !v;
+      tv.className = 'tv-clock' + (v && v.cls ? ' ' + v.cls : '');
+      tv.textContent = v ? v.text : '';
+    }
+  }
+
   function renderAll() {
     renderPlayers();
+    renderPad();
     renderTiles();
     renderTotal();
     renderLog();
+    renderHistory();
+    renderEnd();
     renderArchive();
+    renderTimer();
+    renderLive();
+    renderTable();
+    updateWake();
+  }
+
+  /* ---------- sheets, prompts, toasts ---------- */
+
+  var sheetRender = null;
+  var sheetReturn = null;
+
+  function openSheet(title, render) {
+    sheetReturn = document.activeElement;
+    sheetRender = render;
+    el.sheetTitle.textContent = title;
+    refreshSheet();
+    el.sheet.hidden = false;
+    document.body.classList.add('locked');
+  }
+
+  function refreshSheet() {
+    if (!sheetRender) return;
+    var scroll = el.sheet.querySelector('.card').scrollTop;
+    empty(el.sheetBody);
+    sheetRender(el.sheetBody);
+    el.sheet.querySelector('.card').scrollTop = scroll;
+  }
+
+  function closeSheet() {
+    el.sheet.hidden = true;
+    sheetRender = null;
+    document.body.classList.toggle('locked', !el.tableView.hidden);
+    if (sheetReturn && sheetReturn.focus) { try { sheetReturn.focus({preventScroll: true}); } catch (e) {} }
+  }
+
+  document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  el.sheet.addEventListener('click', function (e) { if (e.target === el.sheet) closeSheet(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!el.sheet.hidden) closeSheet();
+    else if (!el.tableView.hidden) closeTable();
+  });
+
+  // In-page replacement for confirm(), which a native wrapper won't show.
+  function ask(title, message, choices) {
+    openSheet(title, function (body) {
+      if (message) body.appendChild(h('p', null, message));
+      var stack = h('div', 'stack-btns');
+      choices.forEach(function (c) {
+        stack.appendChild(btn(c.cls || 'ghost', c.label, function () {
+          closeSheet();
+          if (c.fn) c.fn();
+        }));
+      });
+      body.appendChild(stack);
+    });
+  }
+
+  var toastTimer = null;
+  var toastFn = null;
+
+  function toast(text, actionLabel, fn) {
+    el.toastText.textContent = text;
+    el.toastAction.hidden = !actionLabel;
+    el.toastAction.textContent = actionLabel || '';
+    toastFn = fn || null;
+    el.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.hidden = true; }, actionLabel ? 6000 : 3500);
+  }
+
+  el.toastAction.addEventListener('click', function () {
+    el.toast.hidden = true;
+    if (toastFn) toastFn();
+  });
+
+  /* ---------- exchange, end of game ---------- */
+
+  function openSwapSheet() {
+    var who = targetId();
+    openSheet('Exchange tiles', function (body) {
+      body.appendChild(h('p', null, nameOf(state.game, who) + ' exchanges instead of playing. That scores nothing and play moves on. How many tiles?'));
+      var chips = h('div', 'chips');
+      [1, 2, 3, 4, 5, 6, 7].forEach(function (n) {
+        chips.appendChild(btn('chip', String(n), function () { recordSwap(who, n); }));
+      });
+      body.appendChild(chips);
+      var stack = h('div', 'stack-btns');
+      stack.appendChild(btn('ghost', 'Record without a count', function () { recordSwap(who, 0); }));
+      body.appendChild(stack);
+    });
+  }
+
+  function recordSwap(who, n) {
+    closeSheet();
+    var entry = {id: uid(), player: who, type: 'swap', points: 0, word: ''};
+    if (n) entry.count = n;
+    if (commit('add', {entry: entry})) toast(nameOf(state.game, who) + ' exchanged tiles.', 'Undo', undoLast);
+  }
+
+  function openEndSheet() {
+    var g = state.game;
+    if (g.ended) { el.endPanel.scrollIntoView({behavior: 'smooth'}); return; }
+    if (!g.log.length) { toast('No turns to end yet.'); return; }
+    var racks = {};
+    var out = null;
+    var rule = 'standard';
+
+    openSheet('End game', function (body) {
+      g = state.game;
+      body.appendChild(h('p', null, "Type the tiles left on each rack, using ? for a blank. Leave a rack empty if that player went out."));
+      g.players.forEach(function (p) {
+        var row = h('div', 'rackrow');
+        row.appendChild(h('span', 'nm', p.name || 'Player'));
+        var input = h('input', 'field letters');
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.setAttribute('autocapitalize', 'characters');
+        input.spellcheck = false;
+        input.placeholder = out === p.id ? 'went out' : 'tiles left';
+        input.setAttribute('aria-label', 'Tiles left on ' + (p.name || 'Player') + "'s rack");
+        input.value = racks[p.id] || '';
+        input.disabled = out === p.id;
+        var val = h('span', 'val', racks[p.id] ? signed(-rackValue(racks[p.id])) : '');
+        input.addEventListener('input', function () {
+          var clean = input.value.toUpperCase().replace(/[^A-Z?]/g, '').slice(0, 7);
+          input.value = clean;
+          racks[p.id] = clean;
+          val.textContent = clean ? signed(-rackValue(clean)) : '';
+          // one empty rack among full ones is almost always the player who went out
+          var emptyOnes = g.players.filter(function (q) { return !racks[q.id]; });
+          if (emptyOnes.length === 1 && g.players.length > 1) out = emptyOnes[0].id;
+          renderChoices();
+          renderPreview();
+        });
+        row.appendChild(input);
+        row.appendChild(val);
+        body.appendChild(row);
+      });
+
+      var choices = h('div');
+      body.appendChild(choices);
+
+      function renderChoices() {
+        empty(choices);
+        choices.appendChild(h('h3', null, 'Who went out?'));
+        var chips = h('div', 'chips');
+        chips.appendChild(btn('chip' + (out === null ? ' on' : ''), 'Nobody', function () { out = null; refreshSheet(); }));
+        g.players.forEach(function (p) {
+          chips.appendChild(btn('chip' + (out === p.id ? ' on' : ''), p.name || 'Player', function () {
+            out = p.id;
+            racks[p.id] = '';
+            refreshSheet();
+          }));
+        });
+        choices.appendChild(chips);
+        if (out) {
+          choices.appendChild(h('h3', null, 'How your table scores it'));
+          var rules = h('div', 'chips');
+          rules.appendChild(btn('chip' + (rule === 'standard' ? ' on' : ''), 'Racks come off, winner gains them', function () { rule = 'standard'; renderChoices(); renderPreview(); }));
+          rules.appendChild(btn('chip' + (rule === 'double' ? ' on' : ''), 'Winner gains double, no deductions', function () { rule = 'double'; renderChoices(); renderPreview(); }));
+          choices.appendChild(rules);
+        }
+      }
+
+      var preview = h('div');
+      body.appendChild(preview);
+      renderChoices();
+
+      function renderPreview() {
+        empty(preview);
+        var entries = rackEntries(g, racks, out, rule);
+        var change = {};
+        entries.forEach(function (e) { change[e.player] = (change[e.player] || 0) + e.points; });
+        var table = h('table', 'preview');
+        var head = h('tr');
+        ['Player', 'Now', 'Racks', 'Final'].forEach(function (t) { head.appendChild(h('th', null, t)); });
+        table.appendChild(head);
+        g.players.forEach(function (p) {
+          var tr = h('tr');
+          var nowScore = scoreOf(g, p.id);
+          tr.appendChild(h('td', null, p.name || 'Player'));
+          tr.appendChild(h('td', null, nowScore));
+          tr.appendChild(h('td', null, change[p.id] ? signed(change[p.id]) : '0'));
+          tr.appendChild(h('td', 'final', nowScore + (change[p.id] || 0)));
+          table.appendChild(tr);
+        });
+        preview.appendChild(h('h3', null, 'Final scores'));
+        preview.appendChild(table);
+      }
+      renderPreview();
+
+      var stack = h('div', 'stack-btns');
+      stack.appendChild(btn('solid', 'End the game with these', function () {
+        closeSheet();
+        commit('endGame', {entries: rackEntries(state.game, racks, out, rule)});
+      }));
+      stack.appendChild(btn('ghost', 'End without rack adjustments', function () {
+        closeSheet();
+        commit('endGame', {entries: []});
+      }));
+      body.appendChild(stack);
+    });
+  }
+
+  function rackEntries(g, racks, out, rule) {
+    var entries = [];
+    var total = 0;
+    g.players.forEach(function (p) {
+      if (p.id === out) return;
+      var letters = racks[p.id] || '';
+      var v = rackValue(letters);
+      total += v;
+      if (v && !(out && rule === 'double')) {
+        entries.push({id: uid(), player: p.id, type: 'rack', points: -v, word: letters});
+      }
+    });
+    if (out && total) {
+      entries.push({id: uid(), player: out, type: 'gain', points: rule === 'double' ? total * 2 : total, word: ''});
+    }
+    return entries;
+  }
+
+  function archiveGame(g) {
+    if (!g.log.length) return;
+    var record = {
+      gameId: g.id,
+      date: new Date().toISOString(),
+      results: g.players.map(function (p) {
+        return {name: p.name || 'Player', score: scoreOf(g, p.id), turns: turnsOf(g, p.id)};
+      })
+    };
+    for (var i = 0; i < state.archive.length; i++) {
+      if (state.archive[i].gameId === g.id) { state.archive[i] = record; return; }
+    }
+    state.archive.push(record);
+  }
+
+  function saveAndStartNew() {
+    var g = state.game;
+    archiveGame(g);
+    remember(g.players.map(function (p) { return p.name; }));
+    commit('newGame', {id: uid(), saved: true});
+    toast('Saved to Past games. New game started.');
+  }
+
+  /* ---------- saved players and groups ---------- */
+
+  function groupLabel(names) {
+    if (names.length <= 2) return names.join(' and ');
+    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  }
+
+  function openRosterSheet() {
+    var groupName = '';
+    var newName = '';
+    openSheet('Saved players', function (body) {
+      var g = state.game;
+      var playing = g.players.map(function (p) { return p.name; });
+      var full = g.players.length >= MAX_PLAYERS;
+
+      body.appendChild(h('p', 'fine', 'Kept on this phone. Names are added here when you save a game.'));
+      body.appendChild(h('h3', null, 'Groups'));
+      if (!roster.groups.length) body.appendChild(h('p', 'fine', 'No groups yet. Save the players at the table as one below.'));
+      roster.groups.forEach(function (grp) {
+        var row = h('div', 'listrow');
+        var info = h('div', 'info', grp.name);
+        info.appendChild(h('small', null, groupLabel(grp.names)));
+        row.appendChild(info);
+        row.appendChild(btn('ghost primary', 'Play', function () { loadGroup(grp); }));
+        var kill = btn('kill', '×', function () {
+          roster.groups.splice(roster.groups.indexOf(grp), 1);
+          saveRoster();
+          refreshSheet();
+        });
+        kill.setAttribute('aria-label', 'Forget the group ' + grp.name);
+        row.appendChild(kill);
+        body.appendChild(row);
+      });
+
+      var saveRow = h('div', 'inline');
+      var gi = h('input', 'field');
+      gi.placeholder = 'Name this group';
+      gi.value = groupName;
+      gi.setAttribute('aria-label', 'Group name');
+      gi.addEventListener('input', function () { groupName = gi.value; });
+      saveRow.appendChild(gi);
+      saveRow.appendChild(btn('ghost', 'Save table', function () {
+        var names = g.players.map(function (p) { return (p.name || '').trim(); }).filter(function (n) { return n; });
+        if (names.length < 2) { toast('Name at least two players first.'); return; }
+        roster.groups.push({id: uid(), name: groupName.trim() || groupLabel(names), names: names});
+        remember(names);
+        groupName = '';
+        saveRoster();
+        refreshSheet();
+        toast('Group saved.');
+      }));
+      body.appendChild(saveRow);
+
+      body.appendChild(h('h3', null, 'Players'));
+      if (!roster.names.length) body.appendChild(h('p', 'fine', 'No saved names yet.'));
+      roster.names.forEach(function (n) {
+        var row = h('div', 'listrow');
+        var at = hasName(playing, n);
+        var info = h('div', 'info', n);
+        if (at) info.appendChild(h('small', null, 'at the table'));
+        row.appendChild(info);
+        var addB = btn('ghost', 'Add', function () { addNamed(n); refreshSheet(); });
+        addB.disabled = at || full;
+        row.appendChild(addB);
+        var kill = btn('kill', '×', function () {
+          roster.names.splice(roster.names.indexOf(n), 1);
+          saveRoster();
+          refreshSheet();
+        });
+        kill.setAttribute('aria-label', 'Forget ' + n);
+        row.appendChild(kill);
+        body.appendChild(row);
+      });
+
+      var addRow = h('div', 'inline');
+      addRow.style.marginTop = '10px';
+      var ni = h('input', 'field');
+      ni.placeholder = 'New name';
+      ni.value = newName;
+      ni.setAttribute('aria-label', 'New player name');
+      ni.addEventListener('input', function () { newName = ni.value; });
+      addRow.appendChild(ni);
+      var addNew = btn('ghost primary', 'Add', function () {
+        var n = newName.trim().slice(0, 24);
+        if (!n) return;
+        remember([n]);
+        if (!hasName(playing, n) && !full) addNamed(n);
+        newName = '';
+        refreshSheet();
+      });
+      addRow.appendChild(addNew);
+      body.appendChild(addRow);
+    });
+  }
+
+  function addNamed(name) {
+    var g = state.game;
+    // a fresh "Player 2" seat gets the name rather than a new seat being added
+    for (var i = 0; i < g.players.length; i++) {
+      if (isPlaceholder(g.players[i].name) && !turnsOf(g, g.players[i].id)) {
+        commit('rename', {id: g.players[i].id, name: name});
+        return;
+      }
+    }
+    commit('addPlayer', {id: uid(), name: name});
+  }
+
+  function loadGroup(grp) {
+    var go = function () {
+      closeSheet();
+      commit('setPlayers', {label: grp.name, players: grp.names.map(function (n) { return {id: uid(), name: n}; })});
+      toast(grp.name + ' are at the table.', 'Undo', undoLast);
+    };
+    if (state.game.log.length && !state.game.ended) {
+      ask('Start a new game with ' + grp.name + '?', 'The current scores are cleared without saving. Undo brings them back.', [
+        {label: 'Start with ' + grp.name, cls: 'solid', fn: go},
+        {label: 'Cancel', cls: 'ghost'}
+      ]);
+    } else {
+      go();
+    }
+  }
+
+  /* ---------- table view ---------- */
+
+  function openTable() {
+    el.tableView.hidden = false;
+    document.body.classList.add('locked');
+    renderTable();
+    updateWake();
+  }
+
+  function closeTable() {
+    el.tableView.hidden = true;
+    empty(el.tableView);
+    document.body.classList.toggle('locked', !el.sheet.hidden);
+    updateWake();
+  }
+
+  function renderTable() {
+    if (el.tableView.hidden) return;
+    var g = state.game;
+    var keep = el.tableView.scrollTop;
+    empty(el.tableView);
+    var inner = h('div', 'tv-inner');
+
+    var head = h('div', 'tv-head');
+    var whose = h('span', 'whose');
+    if (g.ended) {
+      whose.appendChild(h('strong', null, verdict(standings(g))));
+    } else {
+      var cur = g.players[g.turn];
+      whose.appendChild(document.createTextNode('Round ' + roundOf(g) + ' · '));
+      whose.appendChild(h('strong', null, cur ? cur.name || 'Player' : ''));
+      whose.appendChild(document.createTextNode(' to play'));
+    }
+    head.appendChild(whose);
+    var clock = h('span', 'tv-clock');
+    clock.id = 'tvClock';
+    head.appendChild(clock);
+    head.appendChild(btn('ghost', 'Close', closeTable));
+    inner.appendChild(head);
+
+    var scores = g.players.map(function (p) { return scoreOf(g, p.id); });
+    var best = Math.max.apply(null, scores);
+    var cards = h('div', 'tv-cards');
+    g.players.forEach(function (p, i) {
+      var card = h('div', 'tv-card' + (i === g.turn && !g.ended ? ' current' : '') +
+                          (scores[i] === best && best > 0 ? ' leader' : ''));
+      card.appendChild(h('div', 'nm', p.name || 'Player'));
+      card.appendChild(h('div', 'sc', scores[i]));
+      var t = turnsOf(g, p.id);
+      card.appendChild(h('div', 'sub', t + (t === 1 ? ' turn' : ' turns') + (t ? ' · ' + Math.round(scores[i] / t) + ' avg' : '')));
+      cards.appendChild(card);
+    });
+    inner.appendChild(cards);
+
+    var last = g.log[g.log.length - 1];
+    inner.appendChild(h('p', 'tv-last', last ? 'Last: ' + nameOf(g, last.player) + ', ' + describe(last) + ', ' + signed(last.points)
+                                                : 'No turns yet.'));
+
+    // a paper-style score sheet: one row per round, one column per player
+    var cols = g.players.map(function (p) {
+      return g.log.filter(function (e) { return e.player === p.id && !ADJUST[e.type]; });
+    });
+    var rounds = Math.max.apply(null, cols.map(function (c) { return c.length; }).concat([0]));
+    var adjustRows = g.log.some(function (e) { return ADJUST[e.type]; });
+    if (rounds || adjustRows) {
+      var wrap = h('div', 'tv-scroll');
+      var table = h('table', 'scoresheet');
+      var thead = h('thead');
+      var hr = h('tr');
+      hr.appendChild(h('th', null, ''));
+      g.players.forEach(function (p, i) { hr.appendChild(h('th', i === g.turn && !g.ended ? 'cur' : '', p.name || 'Player')); });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      var tbody = h('tbody');
+      var running = g.players.map(function () { return 0; });
+      for (var r = 0; r < rounds; r++) {
+        var tr = h('tr');
+        tr.appendChild(h('td', null, String(r + 1)));
+        cols.forEach(function (c, i) {
+          var e = c[r];
+          var td = h('td');
+          if (e) {
+            running[i] += e.points;
+            td.appendChild(h('span', e.points < 0 ? 'neg' : '', signed(e.points)));
+            var label = e.type === 'play' || e.type === 'num' ? (e.word || '') : describe(e);
+            if (label) td.appendChild(h('span', 'w', clip(label, 14)));
+            td.appendChild(h('span', 'run', running[i]));
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      if (adjustRows) {
+        var ar = h('tr');
+        ar.appendChild(h('td', null, 'Racks'));
+        g.players.forEach(function (p, i) {
+          var sum = 0;
+          g.log.forEach(function (e) { if (e.player === p.id && ADJUST[e.type]) sum += e.points; });
+          var td = h('td');
+          td.appendChild(h('span', sum < 0 ? 'neg' : '', sum ? signed(sum) : ''));
+          ar.appendChild(td);
+        });
+        tbody.appendChild(ar);
+      }
+      table.appendChild(tbody);
+      var tfoot = h('tfoot');
+      var fr = h('tr');
+      fr.appendChild(h('td', null, 'Total'));
+      scores.forEach(function (s) { fr.appendChild(h('td', null, s)); });
+      tfoot.appendChild(fr);
+      table.appendChild(tfoot);
+      wrap.appendChild(table);
+      inner.appendChild(wrap);
+    }
+
+    el.tableView.appendChild(inner);
+    el.tableView.scrollTop = keep;
+    renderTimer();
+  }
+
+  /* ---------- timer ---------- */
+
+  function openTimerSheet() {
+    openSheet('Turn timer', function (body) {
+      var t = state.game.timer;
+      body.appendChild(h('p', null, 'Every turn gets the same time. The clock restarts each time play moves on.'));
+      body.appendChild(h('h3', null, 'Time per turn'));
+      var chips = h('div', 'chips');
+      [[0, 'Off'], [60, '1 min'], [90, '1½ min'], [120, '2 min'], [180, '3 min'], [300, '5 min']].forEach(function (o) {
+        var on = o[0] === 0 ? !t.on : (t.on && t.secs === o[0]);
+        chips.appendChild(btn('chip' + (on ? ' on' : ''), o[1], function () {
+          commit('timer', o[0] === 0 ? {on: false} : {on: true, secs: o[0]});
+          refreshSheet();
+        }));
+      });
+      body.appendChild(chips);
+
+      body.appendChild(h('h3', null, 'When time runs out'));
+      var ex = h('div', 'chips');
+      ex.appendChild(btn('chip' + (t.expire !== 'over' ? ' on' : ''), 'Pass the turn', function () {
+        commit('timer', {expire: 'pass'});
+        refreshSheet();
+      }));
+      ex.appendChild(btn('chip' + (t.expire === 'over' ? ' on' : ''), 'Count overtime', function () {
+        commit('timer', {expire: 'over'});
+        refreshSheet();
+      }));
+      body.appendChild(ex);
+      body.appendChild(h('p', 'fine', t.expire === 'over'
+        ? 'The clock turns red and counts up. Nothing is scored for it, so your table decides any penalty.'
+        : 'The turn is logged as a pass and the next player’s clock starts. Undo puts it back.'));
+
+      var stack = h('div', 'stack-btns');
+      if (t.on && !state.game.ended) {
+        stack.appendChild(btn('ghost', 'Restart this turn’s clock', function () {
+          commit('restartTimer');
+          closeSheet();
+        }));
+      }
+      stack.appendChild(btn('solid', 'Done', closeSheet));
+      body.appendChild(stack);
+    });
+  }
+
+  var audioCtx = null;
+
+  function unlockAudio() {
+    if (audioCtx) return;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    try {
+      audioCtx = new C();
+      var b = audioCtx.createBuffer(1, 1, 22050);
+      var s = audioCtx.createBufferSource();
+      s.buffer = b;
+      s.connect(audioCtx.destination);
+      s.start(0);
+    } catch (e) { audioCtx = null; }
+  }
+
+  function beep(times, freq) {
+    if (navigator.vibrate) { try { navigator.vibrate(times > 1 ? [180, 90, 180, 90, 180] : 60); } catch (e) {} }
+    if (!audioCtx) return;
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var t0 = audioCtx.currentTime;
+      for (var i = 0; i < times; i++) {
+        var o = audioCtx.createOscillator();
+        var gn = audioCtx.createGain();
+        o.frequency.value = freq || 880;
+        gn.gain.setValueAtTime(0.0001, t0 + i * 0.28);
+        gn.gain.exponentialRampToValueAtTime(0.25, t0 + i * 0.28 + 0.02);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.28 + 0.2);
+        o.connect(gn);
+        gn.connect(audioCtx.destination);
+        o.start(t0 + i * 0.28);
+        o.stop(t0 + i * 0.28 + 0.22);
+      }
+    } catch (e) { /* sound is a bonus */ }
+  }
+
+  document.addEventListener('touchend', unlockAudio, true);
+  document.addEventListener('click', unlockAudio, true);
+
+  var warned = {};
+  var fired = {};
+
+  function tick() {
+    renderTimer();
+    var g = state.game;
+    var t = g.timer;
+    if (!t.on || g.ended || t.endsAt === null) return;
+    var left = t.endsAt - now();
+    if (left <= 10000 && left > 9000 && !warned[t.endsAt]) {
+      warned[t.endsAt] = true;
+      beep(1, 660);
+    }
+    if (left > 0 || fired[t.endsAt]) return;
+    fired[t.endsAt] = true;
+    beep(3);
+    var p = g.players[g.turn];
+    if (!p) return;
+    if (t.expire === 'over') {
+      toast('Time’s up for ' + (p.name || 'Player') + '. Overtime is counting.');
+      return;
+    }
+    if (commit('timeout', {player: p.id, endsAt: t.endsAt, eid: uid()})) {
+      toast('Time ran out. ' + (p.name || 'Player') + '’s turn passed.', 'Undo', undoLast);
+    }
+  }
+
+  setInterval(tick, 250);
+
+  var wake = null;
+
+  function updateWake() {
+    if (!('wakeLock' in navigator)) return;
+    var g = state.game;
+    var want = !document.hidden && (!el.tableView.hidden || !!state.live || (g.timer.on && !g.ended));
+    if (want && !wake) {
+      wake = 'pending';
+      navigator.wakeLock.request('screen').then(function (w) {
+        wake = w;
+        w.addEventListener('release', function () { wake = null; });
+      }).catch(function () { wake = null; });
+    } else if (!want && wake && wake !== 'pending') {
+      try { wake.release(); } catch (e) {}
+      wake = null;
+    }
+  }
+
+  /* ---------- live table ----------
+     The server keeps one copy of the game and a version number. Each phone
+     sends a change against the version it last saw. If someone else got in
+     first, the phone takes the newer game, replays its own change on top,
+     and tries again. */
+
+  var sync = {timer: null, busy: false, fails: 0};
+
+  function rebuildLocal() {
+    var L = state.live;
+    var g = clone(L.base);
+    fixGame(g);
+    var last = true;
+    L.pending = L.pending.filter(function (p) {
+      var r = applyOp(g, p.name, p.args);
+      last = r;
+      return !!r;
+    });
+    state.game = g;
+    return last;
+  }
+
+  function api(method, path, body) {
+    var opts = {method: method, headers: {'Content-Type': 'application/json'}, cache: 'no-store'};
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(API + path, opts).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (data && typeof data.now === 'number') clockOffset = data.now - Date.now();
+        return {status: res.status, data: data};
+      });
+    });
+  }
+
+  function adopt(data) {
+    var L = state.live;
+    if (!data || !data.state || !fixGame(data.state)) return;
+    var before = state.game;
+    L.base = data.state;
+    L.version = data.version;
+    rebuildLocal();
+    var after = state.game;
+    // another phone finished and started afresh: keep the finished game here too
+    if (before.ended && before.id !== after.id && after.discarded !== before.id) archiveGame(before);
+    if (pad.editing && !findEntry(after, pad.editing)) clearPad();
+  }
+
+  function schedule() {
+    clearTimeout(sync.timer);
+    var L = state.live;
+    if (!L || L.status === 'gone') return;
+    var backoff = Math.min(20000, 1000 * Math.pow(2, sync.fails));
+    var delay = sync.fails ? backoff : (L.pending.length ? 0 : (document.hidden ? 15000 : 2000));
+    sync.timer = setTimeout(pump, delay);
+  }
+
+  function pump() {
+    var L = state.live;
+    if (!L || sync.busy || L.status === 'gone') return;
+    clearTimeout(sync.timer);
+    sync.busy = true;
+    var step;
+    var sentVersion = L.version;
+
+    if (L.pending.length) {
+      var next = clone(L.base);
+      fixGame(next);
+      var p = L.pending[0];
+      if (!applyOp(next, p.name, p.args)) {
+        L.pending.shift();
+        sync.busy = false;
+        rebuildLocal();
+        save();
+        renderAll();
+        schedule();
+        return;
+      }
+      L.status = 'sending';
+      renderLive();
+      step = api('PUT', '/' + L.code, {base: sentVersion, state: next}).then(function (r) {
+        if (state.live !== L) return;
+        if (r.status === 200 && r.data) {
+          L.base = next;
+          L.version = r.data.version;
+          L.pending.shift();
+          rebuildLocal();
+        } else if (r.status === 409 && r.data) {
+          adopt(r.data);
+        } else if (r.status === 404) {
+          L.status = 'gone';
+        } else if (r.status === 413) {
+          L.base.past = [];
+          L.pending.shift();
+          rebuildLocal();
+          toast('That change was too big to share, so older undo steps were cleared.');
+        } else {
+          throw new Error('status ' + r.status);
+        }
+      });
+    } else {
+      step = api('GET', '/' + L.code + '?v=' + sentVersion).then(function (r) {
+        if (state.live !== L) return;
+        if (r.status === 200 && r.data) {
+          if (!r.data.same) adopt(r.data);
+        } else if (r.status === 404) {
+          L.status = 'gone';
+        } else {
+          throw new Error('status ' + r.status);
+        }
+      });
+    }
+
+    step.then(function () {
+      sync.fails = 0;
+      if (state.live === L && L.status !== 'gone') { L.status = L.pending.length ? 'sending' : 'ok'; L.seen = Date.now(); }
+    }, function () {
+      sync.fails += 1;
+      if (state.live === L) L.status = 'offline';
+    }).then(function () {
+      sync.busy = false;
+      if (state.live !== L) return;
+      save();
+      renderAll();
+      schedule();
+    });
+  }
+
+  function renderLive() {
+    var L = state.live;
+    el.liveBar.hidden = !L;
+    if (!L) return;
+    el.liveBar.dataset.status = L.status || 'ok';
+    empty(el.liveWhere);
+    el.liveWhere.appendChild(document.createTextNode('Live table '));
+    el.liveWhere.appendChild(h('span', 'code', L.code));
+    var words = {
+      ok: 'Up to date',
+      sending: L.pending.length ? 'Sending ' + L.pending.length + (L.pending.length === 1 ? ' change' : ' changes') : 'Connecting',
+      offline: L.pending.length ? 'Offline. ' + L.pending.length + ' waiting to send' : 'Offline. Retrying',
+      gone: 'This table has closed'
+    };
+    el.liveWhere.appendChild(document.createTextNode(' · ' + (words[L.status] || words.ok)));
+    el.liveMe.textContent = L.me && playerIndex(state.game, L.me) >= 0 ? 'You: ' + clip(nameOf(state.game, L.me), 12) : 'Pick your name';
+  }
+
+  function shareUrl(code) {
+    return location.origin + location.pathname + '#join=' + code;
+  }
+
+  function openLiveSheet() {
+    if (state.live) { openInviteSheet(); return; }
+    var code = '';
+    openSheet('Live table', function (body) {
+      body.appendChild(h('p', null, 'Share this game so everyone at the table can follow it and add their own scores from their own phone.'));
+      var stack = h('div', 'stack-btns');
+      var hostB = btn('solid', 'Host this game', hostLive);
+      stack.appendChild(hostB);
+      body.appendChild(stack);
+
+      body.appendChild(h('h3', null, 'Join someone else’s table'));
+      var row = h('div', 'inline');
+      var input = h('input', 'field code');
+      input.placeholder = 'CODE';
+      input.maxLength = 5;
+      input.autocomplete = 'off';
+      input.setAttribute('autocapitalize', 'characters');
+      input.spellcheck = false;
+      input.setAttribute('aria-label', 'Table code');
+      input.value = code;
+      var joinB = btn('ghost primary', 'Join', function () { joinLive(code); });
+      joinB.disabled = code.length !== 5;
+      input.addEventListener('input', function () {
+        code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+        input.value = code;
+        joinB.disabled = code.length !== 5;
+      });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && code.length === 5) joinLive(code); });
+      row.appendChild(input);
+      row.appendChild(joinB);
+      body.appendChild(row);
+      body.appendChild(h('p', 'fine', 'Live tables need a connection. If it drops, keep scoring and changes send when it’s back.'));
+    });
+  }
+
+  function hostLive() {
+    closeSheet();
+    toast('Setting up the table…');
+    var g = clone(state.game);
+    api('POST', '', {state: g}).then(function (r) {
+      if (r.status !== 200 || !r.data || !r.data.code) {
+        toast(r.status === 404 || r.status === 405
+          ? 'Live tables only work on littlegames.uk. This copy can’t host one.'
+          : 'Couldn’t start a live table. Try again in a moment.');
+        return;
+      }
+      state.live = {code: r.data.code, me: null, version: r.data.version, base: g, pending: [], status: 'ok', host: true, stash: null};
+      rebuildLocal();
+      sync.fails = 0;
+      save();
+      renderAll();
+      schedule();
+      openInviteSheet();
+    }, function () {
+      toast('Can’t reach the live table service. Scoring on this phone still works.');
+    });
+  }
+
+  function openInviteSheet() {
+    var L = state.live;
+    if (!L) return;
+    openSheet('Invite to table', function (body) {
+      body.appendChild(h('p', null, 'Everyone opens the link, picks their name, and adds their own scores. Or they tap Live table, then Join, and type the code.'));
+      var big = h('div', 'bigcode');
+      L.code.split('').forEach(function (c) { big.appendChild(makeTile(c, {})); });
+      body.appendChild(big);
+      body.appendChild(h('p', 'linkline', shareUrl(L.code)));
+      var stack = h('div', 'stack-btns');
+      stack.appendChild(btn('solid', 'Share invite', function () {
+        var url = shareUrl(L.code);
+        if (navigator.share) {
+          navigator.share({title: 'Tile Score', text: 'Join my Tile Score table, code ' + L.code, url: url}).catch(function () {});
+        } else {
+          copyText(url);
+        }
+      }));
+      stack.appendChild(btn('ghost', 'Copy link', function () { copyText(shareUrl(L.code)); }));
+      stack.appendChild(btn('ghost', 'Done', closeSheet));
+      body.appendChild(stack);
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Link copied.'); }, function () { toast(text); });
+    } else {
+      toast(text);
+    }
+  }
+
+  function joinLive(code) {
+    code = String(code || '').toUpperCase();
+    if (state.live && state.live.code === code) { closeSheet(); return; }
+    closeSheet();
+    toast('Joining ' + code + '…');
+    api('GET', '/' + code + '?v=0').then(function (r) {
+      if (r.status === 404) { toast('No table with code ' + code + '. Check the code with the host.'); return; }
+      if (r.status !== 200 || !r.data || !r.data.state || !fixGame(r.data.state)) {
+        toast('Couldn’t join that table. Try again in a moment.');
+        return;
+      }
+      var stash = state.live ? state.live.stash : clone(state.game);
+      clearPad();
+      state.live = {code: code, me: null, version: r.data.version, base: r.data.state, pending: [], status: 'ok', host: false, stash: stash};
+      rebuildLocal();
+      sync.fails = 0;
+      save();
+      renderAll();
+      schedule();
+      openMeSheet();
+    }, function () {
+      toast('Can’t reach the live table service. Scoring on this phone still works.');
+    });
+  }
+
+  function openMeSheet() {
+    var L = state.live;
+    if (!L) return;
+    openSheet('Which player are you?', function (body) {
+      body.appendChild(h('p', null, 'Scores you add on this phone go to you, whoever’s turn it is.'));
+      var stack = h('div', 'stack-btns');
+      state.game.players.forEach(function (p) {
+        stack.appendChild(btn(L.me === p.id ? 'solid' : 'ghost', p.name || 'Player', function () {
+          L.me = p.id;
+          save();
+          closeSheet();
+          renderAll();
+        }));
+      });
+      stack.appendChild(btn(L.me ? 'ghost' : 'ghost primary', 'I’m keeping score for everyone', function () {
+        L.me = null;
+        save();
+        closeSheet();
+        renderAll();
+      }));
+      body.appendChild(stack);
+      body.appendChild(h('p', 'fine', 'Not on the list? Add yourself with Add player, then pick your name here.'));
+    });
+  }
+
+  function leaveLive() {
+    var L = state.live;
+    if (!L) return;
+    var finish = function (useStash) {
+      clearTimeout(sync.timer);
+      var keep = clone(state.game);
+      state.live = null;
+      clockOffset = 0;
+      state.game = useStash && L.stash ? fixGame(L.stash) : keep;
+      if (state.game.timer.endsAt !== null) restartTimer(state.game);
+      clearPad();
+      save();
+      renderAll();
+      toast(useStash ? 'Back to your own game.' : 'Left the table. The game stays on this phone.');
+    };
+    var choices = [];
+    if (L.stash) {
+      choices.push({label: 'Back to my own game', cls: 'solid', fn: function () { finish(true); }});
+      choices.push({label: 'Keep a copy of this table’s game', cls: 'ghost', fn: function () { finish(false); }});
+    } else {
+      choices.push({label: 'Leave the table', cls: 'solid', fn: function () { finish(false); }});
+    }
+    choices.push({label: 'Stay', cls: 'ghost'});
+    ask('Leave the live table?', L.pending.length
+      ? L.pending.length + ' change' + (L.pending.length === 1 ? ' hasn’t' : 's haven’t') + ' reached the table yet and won’t be shared.'
+      : 'The game carries on for everyone else.', choices);
+  }
+
+  function checkJoinLink() {
+    var m = /join=([A-Za-z0-9]{5})/.exec(location.hash || '');
+    if (!m) return;
+    var code = m[1].toUpperCase();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (state.live && state.live.code === code) return;
+    var g = state.game;
+    if (!state.live && !g.log.length) { joinLive(code); return; }
+    ask('Join table ' + code + '?', state.live
+      ? 'You’ll leave table ' + state.live.code + ' on this phone.'
+      : 'Your own game on this phone is kept, and comes back when you leave the table.', [
+      {label: 'Join ' + code, cls: 'solid', fn: function () { joinLive(code); }},
+      {label: 'Not now', cls: 'ghost'}
+    ]);
   }
 
   /* ---------- word check ---------- */
 
-  var DICT_KEY = 'tilescore:dict';
   var dictCache = {};
   var dictTimer = null;
   var dictStatus = document.getElementById('dictStatus');
 
   try {
-    dictCache = JSON.parse(window.localStorage.getItem(DICT_KEY) ||
-                           window.localStorage.getItem('scrabble:dict') || '{}');
+    dictCache = JSON.parse(readKey(DICT_KEY) || readKey('scrabble:dict') || '{}') || {};
   } catch (e) { dictCache = {}; }
 
   function cachedEntry(word) {
@@ -1098,14 +3188,12 @@
 
   function rememberWord(word, entry) {
     dictCache[word] = entry;
-    try {
-      window.localStorage.setItem(DICT_KEY, JSON.stringify(dictCache));
-    } catch (e) { /* cache is a bonus, not a requirement */ }
+    writeKey(DICT_KEY, JSON.stringify(dictCache));  // cache is a bonus, not a requirement
   }
 
-  function showDict(state, text, linkUrl) {
+  function showDict(kind, text, linkUrl) {
     dictStatus.hidden = false;
-    dictStatus.dataset.state = state;
+    dictStatus.dataset.state = kind;
     dictStatus.textContent = text;
     if (linkUrl) {
       var a = document.createElement('a');
@@ -1120,15 +3208,10 @@
 
   function showMeaning(entry) {
     var box = document.getElementById('dictMeaning');
-    box.innerHTML = '';
+    empty(box);
     if (!entry || !entry.def) { box.hidden = true; return; }
     box.hidden = false;
-    if (entry.pos) {
-      var pos = document.createElement('span');
-      pos.className = 'pos';
-      pos.textContent = entry.pos;
-      box.appendChild(pos);
-    }
+    if (entry.pos) box.appendChild(h('span', 'pos', entry.pos));
     box.appendChild(document.createTextNode(entry.def));
   }
 
@@ -1195,7 +3278,7 @@
     if (cached) { showFound(word, cached); return; }
 
     if (navigator.onLine === false) {
-      showDict('offline', 'Offline — tap to check when you reconnect');
+      showDict('offline', 'Offline. Tap to check when you reconnect');
       showMeaning(null);
       return;
     }
@@ -1212,83 +3295,76 @@
       })
       .catch(function () {
         if (el.wordInput.value !== word) return;
-        showDict('offline', "Can't reach the dictionary — tap to retry");
+        showDict('offline', "Can't reach the dictionary. Tap to retry");
         showMeaning(null);
       });
   }
 
   dictStatus.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') return;
-    var state = dictStatus.dataset.state;
-    if (state === 'offline' && pad.word) checkWord(pad.word);
+    if (dictStatus.dataset.state === 'offline' && pad.word) checkWord(pad.word);
   });
 
   function queueCheck(word) {
     clearTimeout(dictTimer);
-    if (word.length < 2) { dictStatus.hidden = true; return; }
+    if (word.length < 2) { dictStatus.hidden = true; showMeaning(null); return; }
     dictTimer = setTimeout(function () { checkWord(word); }, 600);
   }
 
-  /* ---------- actions ---------- */
-
-  function clearPad() {
-    pad.word = '';
-    pad.marks = [];
-    pad.dw = 0;
-    pad.tw = 0;
-    pad.bingo = false;
-    pad.number = '';
-    el.wordInput.value = '';
-    el.numberInput.value = '';
-    el.bingo.classList.remove('on');
-    clearTimeout(dictTimer);
-    dictStatus.hidden = true;
-    showMeaning(null);
-    document.querySelectorAll('.mults button[data-w]').forEach(function (b) {
-      b.classList.remove('on');
-      b.textContent = b.dataset.w === '2' ? 'Double word' : 'Triple word';
-    });
-    renderTiles();
-    renderTotal();
-  }
+  /* ---------- wiring ---------- */
 
   el.wordInput.addEventListener('input', function () {
     var clean = el.wordInput.value.toUpperCase().replace(/[^A-Z]/g, '');
     el.wordInput.value = clean;
-    // keep existing marks for letters that stayed put
-    pad.marks.length = clean.length;
+    pad.marks.length = Math.min(pad.marks.length, clean.length);  // keep marks for letters that stayed put
     for (var i = 0; i < clean.length; i++) {
-      if (!pad.marks[i]) pad.marks[i] = {mult:1, blank:false};
+      if (!pad.marks[i]) pad.marks[i] = {mult: 1, blank: false};
     }
     pad.word = clean;
+    savePad();
     renderTiles();
     renderTotal();
     queueCheck(clean);
   });
 
+  function cleanNumber(text) {
+    var neg = /^\s*[-−]/.test(text);
+    var digits = String(text).replace(/[^0-9]/g, '').slice(0, 4);
+    return (neg ? '-' : '') + digits;
+  }
+
   el.numberInput.addEventListener('input', function () {
-    pad.number = el.numberInput.value;
+    var clean = cleanNumber(el.numberInput.value);
+    if (el.numberInput.value !== clean) el.numberInput.value = clean;
+    pad.number = clean;
+    savePad();
     renderTotal();
+  });
+
+  document.getElementById('signBtn').addEventListener('click', function () {
+    pad.number = pad.number.charAt(0) === '-' ? pad.number.slice(1) : '-' + pad.number;
+    el.numberInput.value = pad.number;
+    savePad();
+    renderTotal();
+    el.numberInput.focus();
   });
 
   document.querySelectorAll('.modes button').forEach(function (b) {
     b.addEventListener('click', function () {
-      document.querySelectorAll('.modes button').forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
       pad.mode = b.dataset.mode;
-      el.wordPane.hidden = pad.mode !== 'word';
-      el.numberPane.hidden = pad.mode !== 'number';
+      syncPadUI();
+      savePad();
       renderTotal();
     });
   });
 
   document.querySelectorAll('.mults button[data-w]').forEach(function (b) {
-    var base = b.textContent;
     b.addEventListener('click', function () {
       var key = b.dataset.w === '2' ? 'dw' : 'tw';
       pad[key] = (pad[key] + 1) % 3;
       b.classList.toggle('on', pad[key] > 0);
-      b.textContent = pad[key] === 2 ? base + ' ×2' : base;
+      b.textContent = pad[key] === 2 ? b.dataset.base + ' ×2' : b.dataset.base;
+      savePad();
       renderTotal();
     });
   });
@@ -1296,70 +3372,64 @@
   el.bingo.addEventListener('click', function () {
     pad.bingo = !pad.bingo;
     el.bingo.classList.toggle('on', pad.bingo);
+    savePad();
     renderTotal();
   });
 
   el.add.addEventListener('click', function () {
-    var points = currentTotal();
-    var label = pad.mode === 'word' ? pad.word : '';
-    state.players[state.turn].score += points;
-    state.log.push({player: state.turn, points: points, word: label});
-    state.turn = (state.turn + 1) % state.players.length;
+    if (!padReady()) return;
+    if (pad.editing) { saveEdit(); return; }
+    var entry = padEntry();
+    entry.id = uid();
+    entry.player = targetId();
+    if (!entry.player) return;
     clearPad();
-    renderAll();
-    save();
-    el.wordInput.focus();
+    commit('add', {entry: entry});
+    if (pad.mode === 'word') el.wordInput.focus();
   });
 
-  el.undo.addEventListener('click', function () {
-    var last = state.log.pop();
-    if (!last) return;
-    if (state.players[last.player]) state.players[last.player].score -= last.points;
-    state.turn = last.player;
-    renderAll();
-    save();
+  el.pass.addEventListener('click', function () {
+    var who = targetId();
+    if (!who) return;
+    if (commit('add', {entry: {id: uid(), player: who, type: 'pass', points: 0, word: ''}})) {
+      toast(nameOf(state.game, who) + ' passed.', 'Undo', undoLast);
+    }
+  });
+
+  el.swap.addEventListener('click', openSwapSheet);
+
+  el.undo.addEventListener('click', undoLast);
+  el.redo.addEventListener('click', function () {
+    var top = state.game.future[state.game.future.length - 1];
+    if (top) commit('redo', {id: top.id});
   });
 
   document.getElementById('addPlayer').addEventListener('click', function () {
-    state.players.push({name: 'Player ' + (state.players.length + 1), score: 0});
-    renderAll();
-    save();
+    var g = state.game;
+    if (g.players.length >= MAX_PLAYERS) { toast('Eight players is the most this board holds.'); return; }
+    commit('addPlayer', {id: uid(), name: 'Player ' + (g.players.length + 1)});
   });
 
-  function resetBoard() {
-    state.players.forEach(function (p) { p.score = 0; });
-    state.log = [];
-    state.turn = 0;
-    clearPad();
-    renderAll();
-    save();
-  }
-
-  document.getElementById('finishGame').addEventListener('click', function () {
-    if (!state.log.length) { alert('No turns to save yet.'); return; }
-    var best = Math.max.apply(null, state.players.map(function (p) { return p.score; }));
-    var winners = state.players.filter(function (p) { return p.score === best; })
-      .map(function (p) { return p.name || 'Player'; });
-    var summary = winners.length > 1 ? winners.join(' and ') + ' tie on ' + best
-                                     : winners[0] + ' wins with ' + best;
-    if (!confirm(summary + '. Save this game and start a new one?')) return;
-    state.archive.push({
-      date: new Date().toISOString(),
-      results: state.players.map(function (p, i) {
-        return {
-          name: p.name || 'Player',
-          score: p.score,
-          turns: state.log.filter(function (e) { return e.player === i; }).length
-        };
-      })
-    });
-    resetBoard();
-  });
+  document.getElementById('rosterBtn').addEventListener('click', openRosterSheet);
+  document.getElementById('tableBtn').addEventListener('click', openTable);
+  document.getElementById('liveBtn').addEventListener('click', openLiveSheet);
+  document.getElementById('finishGame').addEventListener('click', openEndSheet);
 
   document.getElementById('clearGame').addEventListener('click', function () {
-    if (state.log.length && !confirm('Clear these scores without saving? Names stay put.')) return;
-    resetBoard();
+    if (!state.game.log.length) { toast('Nothing to clear yet.'); return; }
+    clearPad();
+    commit('newGame', {id: uid(), saved: false});
+    toast('Scores cleared. Names stay put.', 'Undo', undoLast);
   });
+
+  el.timerChip.addEventListener('click', openTimerSheet);
+  el.timerPause.addEventListener('click', function () {
+    commit(state.game.timer.endsAt === null ? 'resume' : 'pause');
+  });
+
+  document.getElementById('liveInvite').addEventListener('click', openInviteSheet);
+  document.getElementById('liveMe').addEventListener('click', openMeSheet);
+  document.getElementById('liveLeave').addEventListener('click', leaveLive);
 
   el.wordInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !el.add.disabled) el.add.click();
@@ -1368,11 +3438,78 @@
     if (e.key === 'Enter' && !el.add.disabled) el.add.click();
   });
 
+  // A phone call, a locked screen or a closed tab must never cost a turn.
+  function onHide() {
+    save();
+    savePad();
+    var g = state.game;
+    if (!state.live && g.timer.on && g.timer.endsAt !== null && !g.ended) {
+      applyOp(g, 'pause', {});
+      g.timer.autoPaused = true;
+      save();
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { onHide(); updateWake(); return; }
+    var g = state.game;
+    if (g.timer.autoPaused) {
+      g.timer.autoPaused = false;
+      save();
+      renderAll();
+      toast('Timer paused while you were away.', 'Resume', function () { commit('resume'); });
+    }
+    updateWake();
+    if (state.live) { sync.fails = 0; pump(); }
+  });
+
+  window.addEventListener('pagehide', onHide);
+
+  // Another tab of this page changed the game: follow it rather than overwrite it.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORE_KEY || !e.newValue) return;
+    var got = parse(e.newValue);
+    if (!got) return;
+    state = got;
+    if (state.live) rebuildLocal();
+    renderAll();
+  });
+
+  window.addEventListener('hashchange', checkJoinLink);
+  window.addEventListener('online', function () { if (state.live) { sync.fails = 0; pump(); } });
+
   /* ---------- go ---------- */
 
   buildWordmark();
   load();
+  loadRoster();
+  var hadDraft = loadPad();
+  syncPadUI();
+
+  // the timer never runs on while the app is closed
+  (function () {
+    var g = state.game;
+    if (!state.live && g.timer.on && g.timer.endsAt !== null && !g.ended) {
+      applyOp(g, 'pause', {});
+      g.timer.autoPaused = false;
+      save();
+    }
+  })();
+
   renderAll();
+
+  if (recovered) {
+    toast('The last save was damaged, so the game was restored from the copy before it.');
+  } else if (state.live) {
+    toast('Back at live table ' + state.live.code + '.');
+  } else if (state.game.log.length && !state.game.ended) {
+    var cur = state.game.players[state.game.turn];
+    toast('Picked up where you left off. ' + (cur ? (cur.name || 'Player') + ' to play.' : '') +
+          (hadDraft ? ' Your unfinished entry is still on the pad.' : ''));
+  }
+
+  if (state.live) schedule();
+  checkJoinLink();
 })();
 </script>
 </body>
